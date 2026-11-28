@@ -74,7 +74,8 @@
       "difftem",
       "nanootzi"
     ],
-    "web": "https://dominikengel.com/"
+    "web": "https://dominikengel.com/",
+      "seat": "office_2112"
   },
   {
     "id": "alexandre-kouyoumdjian",
@@ -150,7 +151,8 @@
       "efficientmonohair",
       "rara-clipper"
     ],
-    "email": "da.li@kaust.edu.sa"
+    "email": "da.li@kaust.edu.sa",
+    "seat": "_2106_ws18"
   },
   {
     "id": "deng-luo",
@@ -246,7 +248,8 @@
       "aivaluatexr",
       "llms-on-xr-loxr"
     ],
-     "email": "omar.mena@kaust.edu.sa"
+     "email": "omar.mena@kaust.edu.sa",
+    "seat": "_2225_ws17"
   },
   {
     "id": "ruwaydah-alharbi",
@@ -281,7 +284,8 @@
       "arcol",
       "difffit"
     ],
-    "email": "zainab.alsuwaykit@kaust.edu.sa"
+    "email": "zainab.alsuwaykit@kaust.edu.sa",
+    "seat": "_2225_ws24"
   },
   {
     "id": "aidana-nurakhmetova",
@@ -386,7 +390,8 @@
       "query-time-calibration",
       "arcol",
       "rara-clipper"
-    ]
+    ],
+    "seat": "_2225_ws22"
   },
   {
     "id": "xinyu-liu",
@@ -398,7 +403,8 @@
       "clickaixr",
       "aivaluatexr",
       "llms-on-xr-loxr"
-    ]
+    ],
+    "seat": "_2106_ws21"
   },
   {
     "id": "dilara-bayraktar",
