@@ -1,7 +1,8 @@
 // Loads data/*.json, then lab.js and app.js. admin.js is only fetched on demand.
 (async function(){
   // no-store so edits show up right away
-  const plain = p => fetch(p + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if(!r.ok) throw new Error(p+" "+r.status); return r.json(); });
+  const plain = p => fetch(p + "?v=" + Date.now(), { cache: "no-store" })
+    .then(r => { if(!r.ok) throw new Error(p+" "+r.status); return r.json().catch(() => { throw new Error(p+" is not valid JSON"); }); });
   // logged-in admins read data straight from the repo (no Pages delay)
   let adm = {}; try{ adm = JSON.parse(localStorage.getItem("violab-admin") || "{}"); }catch(e){}
   const fromGitHub = (adm.token && adm.repo) ? p => fetch(`https://api.github.com/repos/${adm.repo.trim().replace(/^\/+|\/+$/g,"")}/contents/${(adm.root ? adm.root.replace(/\/$/,"") + "/" : "") + p}?ref=${encodeURIComponent(adm.branch || "main")}`,
@@ -18,8 +19,11 @@
     window.IMAGES = new Proxy({}, { get: (t, k) => (typeof k === "string" && k && k !== "undefined" && k !== "null") ? (t[k] || k) : undefined });
     window.FLOOR = floor; window.MESHES = furniture; window.ROOMS = rooms; window.FLOOR_PNG = "floor/floor.png"; window.FLOOR_LABELS = "floor/labels.png";
   } catch(e){
+    console.error("VIOLAB: could not load the site data:", e.message);   // the details are only in the console
     document.getElementById("main").insertAdjacentHTML("afterbegin",
-      '<p class="wrap" style="padding:24px;color:#b00">Could not load the site data ('+e.message+'). If you opened index.html directly, start a local server instead (see README.md).</p>');
+      '<div class="wrap" style="padding:64px 0;text-align:center"><h2>Sorry, the website could not load right now.</h2>'
+      + '<p style="color:var(--muted)">Please try again in a few minutes.</p>'
+      + '<p><button class="btn primary" type="button" onclick="location.reload()">Try again</button></p></div>');
     return;
   }
   const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src + "?v=" + Date.now(); s.onload = ok; s.onerror = no; document.body.appendChild(s); });
@@ -28,7 +32,7 @@
   if(matchMedia("(pointer: coarse)").matches || /[?&#]phone=1\b/.test(location.href)) await load("assets/js/phone.js").catch(() => {});
   await load("assets/js/app.js");
 
-  // admin.js only on Shift+P or #admin
+  // here 'Adm"
   let adminLoading = null;
   const loadAdmin = () => adminLoading || (adminLoading = load("assets/js/admin.js").catch(e => { adminLoading = null; throw e; }));
   document.addEventListener("keydown", e => {
