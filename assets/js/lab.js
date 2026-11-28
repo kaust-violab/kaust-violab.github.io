@@ -17,7 +17,7 @@ function membersNow(){
     papers: (p.papers||[]).filter(s=>PUBS[s]).slice(0,3).map(s=>({t:PUBS[s].title.split(":")[0], v:(PUBS[s].venue||"").split(",")[0]+(PUBS[s].year?" "+PUBS[s].year:""), slug:s}))
   }));
 }
-const START = {x:44.3, z:20.9};  // lift lobby 2201
+const START = {x:57.6, z:9.6};  // entrance 
 const PALETTE = {skin:["#F3CFA8","#D9A27A","#B57B55","#8A5A3C","#F6DCC2"], hair:["#2B2233","#5A3A22","#8B5E34","#1B1B1F","#C9903E","#6B4C9A"]};
 
 // setup
