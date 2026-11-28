@@ -278,15 +278,39 @@ function makeTag(text){
   g.beginPath(); g.arc(34,h/2,10,0,Math.PI*2); g.fillStyle="#2FBF7A"; g.fill();
   g.fillStyle="#FFFFFF"; g.textBaseline="middle"; g.fillText(text,54,h/2+2);
   const t=new THREE.CanvasTexture(cv); t.minFilter=THREE.LinearFilter;
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,sizeAttenuation:false}));
-  const sh=0.032; s.scale.set(sh*w/h,sh,1); s.renderOrder=7; s.userData.aspect=w/h; return s;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,sizeAttenuation:false}));
+  const sh=0.032; s.scale.set(sh*w/h,sh,1); s.renderOrder=500; s.userData.aspect=w/h; return s;
 }
 const blobMat=new THREE.MeshBasicMaterial({color:0x101330,transparent:true,opacity:0.22,depthWrite:false});
 const blobGeo=new THREE.CircleGeometry(0.28,16);
+  // avatar depth: use an upright card at the feet (not the tilted billboard), pulled SPRITE_LIFT m
+// toward the camera. Nearby desks don't cut the avatar, walls in front still hide it
+const SPRITE_LIFT=0.3;
+function uprightDepth(mat,ghost){
+  const lift=(SPRITE_LIFT+(ghost?0.03:0)).toFixed(3);
+  mat.onBeforeCompile=sh=>{
+    sh.vertexShader=sh.vertexShader.replace("gl_Position = projectionMatrix * mvPosition;",`gl_Position = projectionMatrix * mvPosition;
+  {
+    vec3 c0=(modelViewMatrix*vec4(0.0,0.0,0.0,1.0)).xyz;
+    vec3 up=normalize(modelViewMatrix[1].xyz);
+    vec3 n=normalize(cross(vec3(1.0,0.0,0.0),up));
+    float dn=dot(n,mvPosition.xyz);
+    float t=abs(dn)>1e-5 ? clamp(dot(n,c0)/dn,0.05,4.0) : 1.0;
+    vec3 p=mvPosition.xyz*t;
+    p*=max(0.05,1.0-${lift}/length(p));
+    vec4 d=projectionMatrix*vec4(p,1.0);
+    gl_Position.z=d.z/d.w*gl_Position.w;
+  }`);
+    if(ghost) sh.fragmentShader=sh.fragmentShader.replace("#include <fog_fragment>","#include <fog_fragment>\n\tgl_FragColor.rgb=diffuse;");
+  };
+  mat.customProgramCacheKey=()=>ghost?"avatar-ghost":"avatar";
+  return mat;
+}
+
 function makeCharacter(o,label,seated){
   const av=makeAvatar(o);
   const grp=new THREE.Group();
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:av.frames.front[seated?3:0].tex,transparent:true,alphaTest:0.5}));
+  const sp=new THREE.Sprite(uprightDepth(new THREE.SpriteMaterial({map:av.frames.front[seated?3:0].tex,transparent:true,alphaTest:0.5}),false));
   sp.center.set(0.5,0); sp.scale.set(0.9,1.35,1); grp.add(sp);
   const blob=new THREE.Mesh(blobGeo,blobMat); blob.rotation.x=-Math.PI/2; blob.position.y=0.02; grp.add(blob);
   const tag=makeTag(label); tag.position.y=seated?1.55:1.68; grp.add(tag);
@@ -335,8 +359,13 @@ function syncPeople(){
 let VIEW="auto";  // "auto" | "3d"
 let autoK=0, autoTarget=null, mapDist=20;  // 0 = map, 1 = close-up
 function mapLike(){ return is2D() || (VIEW==="auto" && mode==="lab" && autoK<0.5); }
+function flatView(){ return mode==="preview" || mapLike(); }
 const VISITOR_LOOK={shirt:"#2FBF7A",pants:"#34395F",hat:"cap",hatColor:"#5B5FC7",glasses:"none"};
 const visitor=makeCharacter(VISITOR_LOOK,"You",false);
+// outline of the visitor where a wall hides them
+visitor.ghost=new THREE.Sprite(uprightDepth(new THREE.SpriteMaterial({color:0x5B5FC7,transparent:true,opacity:0.55,alphaTest:0.5,depthWrite:false,depthFunc:THREE.GreaterDepth}),true));
+visitor.ghost.center.copy(visitor.sp.center); visitor.ghost.renderOrder=50; visitor.grp.add(visitor.ghost);
+
 const player={pos:new THREE.Vector3(START.x,0,START.z),rot:0,walkT:0,moving:false,vx:0,vz:0};
 let yaw=Math.PI, pitch=0.95, dist=11;
 let lastLook=0, dragging=false;
@@ -452,9 +481,16 @@ function pickCloseView(t){
   if(t.kind==="paper"){ const g=t.obj, ry=g.rotation.y; x=g.position.x+Math.sin(ry)*0.2; z=g.position.z+Math.cos(ry)*0.2;
     base=ry; turns=[0.55,-0.55,0.25,-0.25,0]; pitches=[0.32,0.55,0.8]; dists=[4.6,3.4,2.4]; }
   else { const tg=t.obj?t.obj.position:t._pos; x=(player.pos.x+tg.x)/2; z=(player.pos.z+tg.z)/2;
-    base=Math.atan2(player.pos.x-tg.x,player.pos.z-tg.z); turns=[0.5,-0.5,0,1.1,-1.1,1.7,-1.7,Math.PI]; pitches=[0.62,0.9,1.15]; dists=[7,5.5]; }
+    base=Math.atan2(player.pos.x-tg.x,player.pos.z-tg.z); const S=Math.PI/2;
+    turns=[S,-S,S-0.35,-S+0.35,S+0.35,-S-0.35,0.6,-0.6,Math.PI]; pitches=[0.62,0.9,1.15]; dists=[6,5]; }
+  // both people visible, feet and head
+  const pts = t.kind==="paper" ? [] : [player.pos,(t.obj?t.obj.position:t._pos)].flatMap(q=>[[q.x,0.25,q.z],[q.x,1.2,q.z]]);
   const clear=(yw,pt,ds)=>{ if(!wallMesh) return true; const cp=Math.cos(pt);
-    _cv.set(Math.sin(yw)*cp,Math.sin(pt),Math.cos(yw)*cp); _co.set(x,1.0,z); _cr.set(_co,_cv); _cr.far=ds; return _cr.intersectObject(wallMesh,false).length===0; };
+    _cv.set(Math.sin(yw)*cp,Math.sin(pt),Math.cos(yw)*cp); _co.set(x,1.0,z); _cr.set(_co,_cv); _cr.far=ds;
+    if(_cr.intersectObject(wallMesh,false).length) return false;
+    const eye=_co.clone().addScaledVector(_cv,ds);
+    return pts.every(([px,py,pz])=>{ _cv.set(px,py,pz).sub(eye); const l=_cv.length(); _cr.set(eye,_cv.normalize()); _cr.far=l-0.3;
+      return _cr.intersectObject(wallMesh,false).length===0; }); };
   for(const pt of pitches) for(const ds of dists) for(const tr of turns){ if(clear(base+tr,pt,ds)) return {yaw:base+tr,x,z,pitch:pt,dist:ds}; }
   return {yaw:base,x,z,pitch:1.3,dist:7};
 }
@@ -510,7 +546,7 @@ function updatePeople(dt){
     m._look = m._look===undefined ? want : lerpAngle(m._look,want,1-Math.exp(-dt*6));
     const waving = mode==="lab" && d<3.2;
     poseSprite(m._ch,m._look, waving ? (Math.floor(time*4)%2?5:4) : 3);
-    { const close=mapLike()||(mode==="lab"&&d<6); m._ch.sp.material.depthTest=!close; m._ch.sp.renderOrder=close?(mapLike()?6:4):0; }
+    m._ch.sp.material.depthTest=!flatView();
     m._ch.tag.visible = mode==="preview" ? false : (d<18 && m!==best);
   }
   nearMember=best;
@@ -520,7 +556,9 @@ function updateVisitor(){
   visitor.grp.position.copy(player.pos);
   const frame = player.moving ? (Math.floor(player.walkT)%2===0?1:2) : 0;
   poseSprite(visitor,player.rot,frame);
-  const top=mapLike(); visitor.sp.material.depthTest=!top; visitor.sp.renderOrder=top?6:0;   // over the desks on the map
+  visitor.sp.material.depthTest=!flatView();
+  const g=visitor.ghost; g.visible=mode==="lab" && !flatView();
+  g.material.map=visitor.sp.material.map; g.scale.copy(visitor.sp.scale);
   visitor.tag.visible = mode!=="preview";
 }
 
@@ -565,7 +603,7 @@ function onLeave(){ labUI.hidden=true; previewUI.hidden=false; document.body.sty
 function placeNear(m){
   const s=m._pos; let best=null;
   for(let k=0;k<12;k++){
-    const a=m._face+Math.PI+k*Math.PI/6, p=new THREE.Vector3(s.x+Math.sin(a)*1.25,0,s.z+Math.cos(a)*1.25), q=p.clone();
+    const a=m._face+Math.PI+k*Math.PI/6, p=new THREE.Vector3(s.x+Math.sin(a)*1.5,0,s.z+Math.cos(a)*1.5), q=p.clone();
     collide(q); const score=q.distanceTo(p)*4+k*0.03;
     if(!best||score<best.score) best={score,q};
   }
@@ -816,8 +854,13 @@ canvas.addEventListener("pointerdown",e=>{
     joyId=e.pointerId; joyO={x:e.clientX,y:e.clientY}; joyEl.style.left=x+"px"; joyEl.style.top=y+"px"; joyEl.firstElementChild.style.transform=""; joyEl.hidden=false;
   } else if(lookId===null){ lookId=e.pointerId; lookLast={x:e.clientX,y:e.clientY}; dragging=true; }
 });
+  let hoverT=0;
 canvas.addEventListener("pointermove",e=>{
   if(phoneMode) return;
+    if(mode==="lab" && e.pointerType==="mouse" && !dragging && performance.now()-hoverT>60){ hoverT=performance.now();
+    const r=canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    clickRay.setFromCamera(ndc,activeCam()); const hit=clickRay.intersectObjects(clickable,false)[0];
+    hoverMember=hit?hit.object.userData.member:null; canvas.style.cursor=hoverMember?"pointer":""; }
   if(e.pointerId===joyId){
     let dx=e.clientX-joyO.x, dy=e.clientY-joyO.y; const l=Math.hypot(dx,dy), RR=52; if(l>RR){ dx*=RR/l; dy*=RR/l; }
     joy.x=dx/RR; joy.y=-dy/RR; joyEl.firstElementChild.style.transform=`translate(${dx}px,${dy}px)`;
@@ -841,7 +884,7 @@ function handleTap(e){
   const hit=clickRay.intersectObjects(clickable.filter(shown),false)[0];
   if(hit){ const m=hit.object.userData.member, d=Math.hypot(player.pos.x-m._pos.x,player.pos.z-m._pos.z);
     if(d<2.4){ openCard(m); return; }
-    const a=m._face+Math.PI, tx=m._pos.x+Math.sin(a)*1.0, tz=m._pos.z+Math.cos(a)*1.0; walkTo(tx,tz,m); return; }
+    const a=m._face+Math.PI, tx=m._pos.x+Math.sin(a)*1.5, tz=m._pos.z+Math.cos(a)*1.5; walkTo(tx,tz,m); return; }
   const th=clickRay.intersectObjects(thingMeshes,false)[0];
   if(th){ const t=th.object.userData.thing, d=Math.hypot(player.pos.x-t.pos.x,player.pos.z-t.pos.z);
     if(d<3.2){ openThing(t); return; } walkTo(t.pos.x,t.pos.z); pendingThing=t; return; }
@@ -858,6 +901,43 @@ function tapFx(clientX,clientY){
 }
 function updateTapFx(dt){ if(tapT<0) return; tapT+=dt; const k=tapT/0.45; if(k>=1){ tapT=-1; tapRing.material.opacity=0; return; }
   tapRing.scale.setScalar(1+k*2.2); tapRing.material.opacity=0.95*(1-k); }
+  // name tags: when two would overlap, show only the more important one
+// (you, the open card, the person under the mouse, then whoever is closest)
+const TAG_H=0.024, _tp=new THREE.Vector3(); let hoverMember=null;
+function orderSprites(){
+  for(const ch of [visitor,...people.map(m=>m._ch)]){ if(!ch) continue;
+    ch.sp.renderOrder = ch.sp.material.depthTest ? 0 : 10 + 300 - Math.min(299, camera.position.distanceTo(ch.grp.position)); }
+}
+// tags ignore depth, so hide tags of people behind walls
+let tagTick=0; const _wr=new THREE.Raycaster(), _wh=new THREE.Vector3();
+function behindWall(pos){
+  if(!wallMesh) return false;
+  _wh.set(pos.x,1.0,pos.z); const cp=camera.position, d=cp.distanceTo(_wh);
+  _wr.set(cp,_wh.sub(cp).normalize()); _wr.far=d-0.4;
+  return _wr.intersectObject(wallMesh).length>0;
+}
+function declutterTags(){
+  const cam=activeCam(), W=canvas.clientWidth, H=canvas.clientHeight; if(!W||!H) return;
+  const pxH=TAG_H/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*H/2;
+  const list=[];
+  if(visitor.tag.visible) list.push({tag:visitor.tag,rank:-3});
+  const checkWalls=!flatView() && (tagTick=(tagTick+1)%6)===0;
+  for(const m of people){ if(!m._ch.tag.visible) continue;
+    if(checkWalls) m._hidden=behindWall(m._pos);
+    if(m._hidden && !flatView() && m!==cardMember){ m._ch.tag.visible=false; continue; }
+    const d=Math.hypot(player.pos.x-m._pos.x,player.pos.z-m._pos.z);
+    list.push({tag:m._ch.tag, rank: m===cardMember?-2 : m===hoverMember?-1 : d}); }
+  list.sort((a,b)=>a.rank-b.rank);
+  const kept=[];
+  for(const it of list){
+    it.tag.getWorldPosition(_tp).project(cam);
+    if(_tp.z>1){ it.tag.visible=false; continue; }
+    const x=(_tp.x+1)/2*W, y=(1-_tp.y)/2*H, h=pxH, w=h*it.tag.userData.aspect;
+    const r={l:x-w/2-3,r:x+w/2+3,t:y-h/2-2,b:y+h/2+2};
+    if(kept.some(k=>r.l<k.r&&r.r>k.l&&r.t<k.b&&r.b>k.t)){ it.tag.visible=false; continue; }
+    kept.push(r);
+  }
+}
 
 let framesRendered=0;
 // used by phone.js
@@ -910,7 +990,9 @@ function tick(){
     deskMesh.userData.edges.visible=furnMesh.userData.edges.visible = is2D() || dd*Math.tan(THREE.MathUtils.degToRad(fv/2))<16.5; }
   // name tags keep the same size on screen whatever the lens
   if(!is2D()){ const tk=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/Math.tan(THREE.MathUtils.degToRad(20));
-    [visitor,...people.map(m=>m._ch)].forEach(ch=>{ if(!ch) return; const a=ch.tag.userData.aspect; ch.tag.scale.set(0.032*a*tk,0.032*tk,1); }); }
+    [visitor,...people.map(m=>m._ch)].forEach(ch=>{ if(!ch) return; const a=ch.tag.userData.aspect; ch.tag.scale.set(TAG_H*a*tk,TAG_H*tk,1); });
+    declutterTags(); }
+  orderSprites();
   camera.updateMatrixWorld();
   if(is2D()){ const a=lastW/lastH||1; mapCam.left=-mapZoom*a; mapCam.right=mapZoom*a; mapCam.top=mapZoom; mapCam.bottom=-mapZoom; mapCam.updateProjectionMatrix();
     mapCam.position.set(player.pos.x,120,player.pos.z); mapCam.lookAt(player.pos.x,0,player.pos.z); mapCam.updateMatrixWorld(); }
@@ -929,7 +1011,7 @@ function applyViewToCharacters(){
   const flat=is2D(); if(charsIn2D===flat) return; charsIn2D=flat;
   [visitor,...people.map(m=>m._ch)].forEach(ch=>{ if(!ch) return;
     // top-down: draw people and tags over the desks
-    ch.sp.material.depthTest=!flat; ch.sp.renderOrder=flat?6:0; ch.tag.material.depthTest=!flat;
+    ch.sp.material.depthTest=!flat; ch.sp.renderOrder=flat?6:0; ch.tag.material.depthTest=false;
     const a=ch.tag.userData.aspect; if(flat) ch.tag.scale.set(0.42*a,0.42,1); else ch.tag.scale.set(0.032*a,0.032,1);
     ch.tag.position.y = flat ? 0 : (ch.seated?1.55:1.68); ch.tag.center.set(0.5, flat?-3.6:0.5); });
 }
