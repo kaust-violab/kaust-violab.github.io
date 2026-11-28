@@ -11,6 +11,12 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
+      "query-time-calibration",
+      "splatscout",
+      "normlift",
+      "efficientmonohair",
+      "arcol",
+      "rara-clipper",
       "clickaixr",
       "nanouniverse",
       "chat-modeling",
@@ -50,6 +56,25 @@
       "hatColor": "#e0823a",
       "glasses": "none"
     }
+  },
+    {
+    "id": "dominik-engel",
+    "name": "Dominik Engel",
+    "role": "Research Scientist, Computer Science",
+    "group": "Research Scientists",
+    "research": "Computer science, graphics and visualization",
+    "papers": [
+      "query-time-calibration",
+      "splatscout",
+      "normlift",
+      "efficientmonohair",
+      "arcol",
+      "rara-clipper",
+      "clickaixr",
+      "difftem",
+      "nanootzi"
+    ],
+    "web": "https://dominikengel.com/"
   },
   {
     "id": "alexandre-kouyoumdjian",
@@ -115,11 +140,17 @@
   {
     "id": "da-li",
     "name": "Da Li",
-    "role": "M.S. Student, Computer Science",
+    "role": "Ph.D. Student, Computer Science",
     "group": "Students",
     "web": "https://cemse.kaust.edu.sa/profiles/da-li",
     "research": "Computer graphics, scientific visualization, machine learning",
-    "papers": []
+    "papers": [
+      "splatscout",
+      "normlift",
+      "efficientmonohair",
+      "rara-clipper"
+    ],
+    "email": "da.li@kaust.edu.sa"
   },
   {
     "id": "deng-luo",
@@ -150,6 +181,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/donggang-jia",
     "research": "Computer graphics, visualization",
     "papers": [
+      "rara-clipper",
       "chat-modeling",
       "aivaluatexr",
       "voice",
@@ -205,7 +237,7 @@
   {
     "id": "omar-mena",
     "name": "Omar Mena Facio",
-    "role": "M.S. Student, Computer Science",
+    "role": "Ph.D. Student, Computer Science",
     "group": "Students",
     "web": "https://cemse.kaust.edu.sa/profiles/omar-mena-facio",
     "research": "Computer graphics, scientific visualization, machine learning",
@@ -213,7 +245,8 @@
       "clickaixr",
       "aivaluatexr",
       "llms-on-xr-loxr"
-    ]
+    ],
+     "email": "omar.mena@kaust.edu.sa"
   },
   {
     "id": "ruwaydah-alharbi",
@@ -221,7 +254,7 @@
     "role": "Ph.D. Student, Computer Science",
     "group": "Alumni",
     "web": "https://cemse.kaust.edu.sa/profiles/ruwaydah-alharbi",
-    "research": "Here we will write a short brief of their research field.",
+    "research": "Computer science, graphics and visualization",
     "papers": [
       "nanouniverse",
       "nanomatrix",
@@ -243,10 +276,12 @@
     "role": "Ph.D. Student, Computer Science",
     "group": "Students",
     "web": "https://cemse.kaust.edu.sa/profiles/zainab-alsuwaykit",
-    "research": "Here we will write a short brief of their research field.",
+    "research": "Computer science, graphics and visualization",
     "papers": [
+      "arcol",
       "difffit"
-    ]
+    ],
+    "email": "zainab.alsuwaykit@kaust.edu.sa"
   },
   {
     "id": "aidana-nurakhmetova",
@@ -335,6 +370,42 @@
     "scholar": "https://scholar.google.com/citations?user=0klOSu4AAAAJ&hl=en&oi=ao",
     "web": "https://cemse.kaust.edu.sa/profiles/yihan-zang",
     "seat": "_2106_ws20",
+    "papers": [
+      "splatscout",
+      "normlift"
+    ],
+    "research": "Computer science, graphics and visualization"
+  },
+  {
+    "id": "yousef-rajeh",
+    "name": "Yousef Rajeh",
+    "role": "Ph.D. Student, Computer Science",
+    "group": "Students",
+    "research": "Computer science, graphics and visualization",
+    "papers": [
+      "query-time-calibration",
+      "arcol",
+      "rara-clipper"
+    ]
+  },
+  {
+    "id": "xinyu-liu",
+    "name": "Xinyu Liu",
+    "role": "M.S. Student, Computer Science",
+    "group": "Students",
+    "research": "Computer science, graphics and visualization",
+    "papers": [
+      "clickaixr",
+      "aivaluatexr",
+      "llms-on-xr-loxr"
+    ]
+  },
+  {
+    "id": "dilara-bayraktar",
+    "name": "Dilara Bayraktar",
+    "role": "M.S. Student, Computer Science",
+    "group": "Students",
+    "research": "Computer science, graphics and visualization",
+    "seat": "_2225_ws15",
     "papers": []
-  }
 ]
