@@ -174,7 +174,7 @@ const avatarImgs={};
 function avatarFor(p){ return (window.LAB&&LAB.avatar)? LAB.avatar(LAB.lookFor(p)) : ""; }
 function renderPeople(){
   const groups=["Principal Investigators","Research Scientists","Postdoctoral Fellows","Students","Visiting Scholars","Alumni"];
-  page("people").innerHTML=`<div class="page-head"><h1>People</h1><p>The VIOLAB team. People with a desk on our floor can also be found on the 3D floor map on the home page.</p></div>`+
+  page("people").innerHTML=`<div class="page-head"><h1>People</h1><p>Meet our team.</p></div>`+
    groups.map(g=>{ const ps=S.people.filter(p=>p.group===g); if(!ps.length) return "";
     return `<h2 class="group-h">${g}</h2><div class="people">${ps.map(p=>`<article class="person" data-person="${esc(p.id)}"><img data-av="${p.id}" src="${avatarImgs[p.id]||avatarFor(p)}" alt="">
       <div><h3>${esc(p.name)}</h3><div class="role">${esc(p.role)}</div>${p.research?`<p class="${p.research.startsWith("Here we will")?"todo":""}">${esc(p.research)}</p>`:""}
