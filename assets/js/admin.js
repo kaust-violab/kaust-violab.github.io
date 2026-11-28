@@ -10,7 +10,7 @@ const GROUPS = ["Principal Investigators","Research Scientists","Postdoctoral Fe
 const LINK_KINDS = [["Paper","Paper (publisher page or DOI)"],["PDF","PDF"],["arXiv","arXiv"],["Code","GitHub"],["Data","Data"],["Video","Video"],["Supplementary","Supplementary"],["Project page","Project page"]];
 
 // state
-let cfg = { repo:"kaust-violab/kaust-violab.github.io", branch:"master", root:"", token:"" };
+let cfg = { repo:"kaust-violab/kaust-violab.github.io", branch:"violab", root:"", token:"" };
 try{ Object.assign(cfg, JSON.parse(localStorage.getItem("violab-admin")||"{}")); }catch(e){}
 let active = false, trial = false, pendingImages = {};
 const saveCfg = () => { try{ localStorage.setItem("violab-admin", JSON.stringify(cfg)); }catch(e){} };
@@ -86,16 +86,17 @@ function openLogin(){
   openModal(`<h2>Admin</h2>
     <p class="adm-lead">Admins can add and edit members, papers and news. Changes are saved straight to the website’s GitHub repository.</p>
     ${field("GitHub repository", inp("aRepo", cfg.repo, "owner/name"), "The repository of this website, for example kaust-violab/kaust-violab.github.io")}
-    <div class="adm-row">${field("Branch", inp("aBranch", cfg.branch, "master"))}${field("Folder of the site in the repo", inp("aRoot", cfg.root, "empty = top folder"))}</div>
+    <div class="adm-row">${field("Branch", inp("aBranch", cfg.branch, "violab"))}${field("Folder of the site in the repo", inp("aRoot", cfg.root, "empty = top folder"))}</div>
     ${field("GitHub token", `<input id="aToken" type="password" value="${esc(cfg.token)}" autocomplete="off">`, "Make one on GitHub: Settings → Developer settings → Fine-grained tokens. Choose only this repository, and give <b>Contents: Read and write</b>. The token is kept only in this browser.")}
     <div class="adm-actions"><button class="btn primary" type="button" id="aLogin">Log in</button><button class="btn" type="button" id="aTrial">Try without saving</button></div>`);
   $("aTrial").onclick = () => { trial = true; start(); closeModal(); tell("Trial mode: try everything. Nothing is saved to the website."); };
   $("aLogin").onclick = async () => {
-    cfg.repo = val("aRepo"); cfg.branch = val("aBranch") || "master"; cfg.root = val("aRoot"); cfg.token = $("aToken").value.trim();
+    cfg.repo = val("aRepo"); cfg.branch = val("aBranch"); cfg.root = val("aRoot"); cfg.token = $("aToken").value.trim();
     if(!cfg.token){ tell("Please paste a GitHub token, or use “Try without saving”.", true); return; }
     try{ const r = await gh(""); if(!(r.permissions && r.permissions.push)) throw new Error("this token can read the repository but cannot change it");
-      // follow the repo's default branch
-      if(r.default_branch && r.default_branch !== cfg.branch){ tell(`Using the branch “${r.default_branch}” of this repository.`); cfg.branch = r.default_branch; }
+      // use the typed branch; empty = the repo's default branch
+      if(!cfg.branch) cfg.branch = r.default_branch;
+      try{ await gh(`branches/${encodeURIComponent(cfg.branch)}`); }catch(e){ throw new Error(`there is no branch called “${cfg.branch}” in this repository`); }
       saveCfg(); trial = false; start(); closeModal(); tell("Logged in. Edit buttons are now on the People, Publications and News pages.");
     }catch(e){ tell(`Login failed: ${e.message}`, true); }
   };
