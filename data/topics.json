@@ -1,0 +1,28 @@
+[
+  {
+    "id": "conv",
+    "name": "Conversational Visualization",
+    "text": ""
+  },
+  {
+    "id": "recon",
+    "name": "3D Reconstruction & Gaussian Splatting",
+    "text": ""
+  },
+  {
+    "id": "meso",
+    "name": "Mesoscale Modeling",
+    "text": "",
+    "software": "MesoCraft, the SARS-CoV-2, T4 and Chloroplast models"
+  },
+  {
+    "id": "scale",
+    "name": "Scalable Visualization",
+    "text": ""
+  },
+  {
+    "id": "cryo",
+    "name": "Cryo-EM Visualization",
+    "text": ""
+  }
+]
