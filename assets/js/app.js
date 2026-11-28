@@ -156,13 +156,15 @@ function resTile(r){ return `<article class="tile">${r.image?`<div class="thumb"
 const swState={kind:""};
 function renderSoftware(){
   const items=[...S.software,...S.models];
-  const kinds=[["","All"],["Application","Applications"],["Code","Code and builds"],["Mesoscale model","Mesoscale models"]];
+  const kinds=[["","All"],["online","Online tools"],["Application","Applications"],["Code","Code and builds"],["Mesoscale model","Mesoscale models"]];
+  const online=r=>(r.links||[]).some(l=>/online/i.test(l.label||""));
+  const fits=r=>!swState.kind || (swState.kind==="online" ? online(r) : r.kind===swState.kind);
   const el=page("software");
-  el.innerHTML=`<div class="page-head"><h1>Software &amp; Data</h1><p>Applications, code and mesoscale models from our research.</p></div>
+  el.innerHTML=`<div class="page-head"><h1>Software &amp; Data</h1><p>Applications, online tools, code and mesoscale models from our research. All our open code is on <a href="https://github.com/kaust-violab" target="_blank" rel="noopener">GitHub</a>.</p></div>
    <div class="filters"><div class="chips" role="group" aria-label="Type">${kinds.map(([k,n])=>`<button class="chip" type="button" data-kind="${k}" aria-pressed="${swState.kind===k}">${n}</button>`).join("")}</div></div>
    <div class="grid c3" id="swList"></div><div id="swMore"></div>`;
   // featured = main projects, the rest go under "Smaller projects"
-  const draw=()=>{ const shown=items.filter(r=>!swState.kind||r.kind===swState.kind), main=shown.filter(r=>r.featured), rest=shown.filter(r=>!r.featured);
+  const draw=()=>{ const shown=items.filter(fits), all=swState.kind==="online", main=shown.filter(r=>r.featured||all), rest=shown.filter(r=>!r.featured&&!all);
     $("swList").innerHTML=main.map(resTile).join("");
     $("swMore").innerHTML = rest.length ? `<details class="more-sw"><summary>Smaller projects and code examples <span>(${rest.length})</span></summary><div class="grid c3">${rest.map(resTile).join("")}</div></details>` : ""; };
   el.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{ swState.kind=b.dataset.kind; el.querySelectorAll("[data-kind]").forEach(x=>x.setAttribute("aria-pressed",x===b)); draw(); }));
