@@ -237,16 +237,18 @@ async function pdfjs(){
 async function extractPDF(file){
   const lib = await pdfjs(), doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise, page = await doc.getPage(1);
   const tc = await page.getTextContent(), lines = [];
-  for(const it of tc.items){ if(!it.str.trim()) continue; const size = Math.round(Math.hypot(it.transform[2], it.transform[3])*10)/10, y = Math.round(it.transform[5]);
+  for(const it of tc.items){ if(!it.str.trim() || Math.abs(it.transform[1]) > 0.01) continue; const size = Math.round(Math.hypot(it.transform[2], it.transform[3])*10)/10, y = Math.round(it.transform[5]);
     let L = lines.find(l => Math.abs(l.y - y) < 2 && Math.abs(l.size - size) < 1.5); if(!L){ L = { y, size, parts:[] }; lines.push(L); } L.parts.push({ x: it.transform[4], e: it.transform[4]+(it.width||0), s: it.str }); }
   // wide gaps between names -> comma
   lines.forEach(l => { l.parts.sort((a,b)=>a.x-b.x); l.text = l.parts.map((p,i)=> (i && p.x - l.parts[i-1].e > Math.max(14, l.size*1.6) ? ", " : i ? " " : "") + p.s.trim().replace(/\s{2,}/g, ", ")).join("").replace(/\s+/g," ").replace(/\s+,/g,",").trim(); });
   lines.sort((a,b) => b.y - a.y);
-  const top = lines.slice(0, 40), maxSize = Math.max(...top.map(l => l.size));
-  const ti = top.findIndex(l => l.size >= maxSize*0.92);
+  // big letters inside a teaser figure are not the title
+  const top = lines.filter(l => !/^arxiv:/i.test(l.text)).slice(0, 40), maxSize = Math.max(...top.filter(l => l.text.length >= 8).map(l => l.size));
+  const ti = top.findIndex(l => l.size >= maxSize*0.92 && l.text.length >= 8);
   let title = "", k = ti; while(k < top.length && top[k].size >= maxSize*0.85){ title += " " + top[k].text; k++; }
   title = title.replace(/\s+/g," ").trim();
-  let authorLines = []; for(; k < top.length && authorLines.length < 4; k++){ const t = top[k].text; if(/abstract|index terms|keywords|^\d+\s|introduction/i.test(t)) break; if(/@|universit|institute|kaust|department|school|lab\b|science and technology|saudi|email/i.test(t)) continue; authorLines.push(t); }
+  let authorLines = [], aSize = 0; for(; k < top.length && authorLines.length < 4; k++){ const t = top[k].text; if(/abstract|index terms|keywords|^\d+\s|introduction|^\(?[a-h]\)\s|^fig/i.test(t)) break;
+    if(aSize && top[k].size < aSize*0.85) break; if(/@|universit|institute|kaust|department|school|lab\b|science and technology|saudi|email/i.test(t)) continue; authorLines.push(t); aSize = aSize || top[k].size; }
   const authors = authorLines.join(", ").replace(/[\d*†‡§¶,]+(?=\s|,|$)/g, ",").replace(/\s+and\s+/gi, ", ").split(/\s*,\s*/).map(s => s.replace(/[^\p{L}\s.\-']/gu,"").trim()).filter(s => s.split(" ").length >= 2 && s.length < 40);
   // pages 1-2 in reading order (two-column aware)
   const pageText = async (n) => {
@@ -283,10 +285,98 @@ async function extractPDF(file){
   let venue = ""; const V = [[/transactions on visualization and computer graphics/i,"IEEE Transactions on Visualization and Computer Graphics (TVCG)"],[/computer graphics forum/i,"Computer Graphics Forum"],[/computer graphics and applications/i,"IEEE Computer Graphics and Applications (CG&A)"],[/pacific visualization|pacificvis/i,"IEEE Pacific Visualization (PacificVis)"],[/eurovis/i,"EuroVis"],[/ieee vis\b/i,"IEEE VIS"],[/\bCVPR\b/,"CVPR"],[/\bICCV\b/,"ICCV"],[/\bECCV\b/,"ECCV"],[/SIGGRAPH Asia/i,"SIGGRAPH Asia"],[/SIGGRAPH/i,"SIGGRAPH"],[/virtual reality/i,"IEEE VR"]];
   for(const [re,n] of V){ if(re.test(full.slice(0,4000))){ venue = n; break; } }
   const year = ((full.slice(0,6000).match(/\b(20[1-3]\d)\b/g) || []).sort().pop()) || String(new Date().getFullYear());
-  const vp = page.getViewport({ scale: 1 }), sc = Math.min(2, 1200/vp.width), vp2 = page.getViewport({ scale: sc });
-  const c = document.createElement("canvas"); c.width = vp2.width; c.height = vp2.height; await page.render({ canvasContext: c.getContext("2d"), viewport: vp2 }).promise;
-  const crop = document.createElement("canvas"); crop.width = c.width; crop.height = Math.round(c.height*0.55); crop.getContext("2d").drawImage(c, 0, 0);
-  return { title, authors, abstract, doi, arxiv, venue, year, pageImage: crop.toDataURL("image/jpeg", 0.85) };
+  let figures = []; try{ figures = await findFigures(doc, lib.OPS); }catch(e){ console.warn("figure search failed", e); }
+  return { title, authors, abstract, doi, arxiv, venue, year, figures };
+}
+// Teaser candidates. For each "Figure N" caption on the first pages, take the pictures and
+// drawings right above it (from the PDF drawing commands, so titles and text are left out),
+// render that part of the page and trim the white border.
+async function findFigures(doc, OPS, maxPages = 3, maxFigs = 4){
+  const out = [], seen = new Set();
+  for(let n = 1; n <= Math.min(doc.numPages, maxPages) && out.length < maxFigs; n++){
+    const page = await doc.getPage(n), vp = page.getViewport({ scale: 1 }), W = vp.width, H = vp.height;
+    // text segments: one row of text, split where the gap is wide (columns)
+    const items = (await page.getTextContent()).items
+      .filter(it => it.str.trim() && Math.abs(it.transform[1]) < 0.01 && Math.abs(it.transform[2]) < 0.01)
+      .map(it => ({ x: it.transform[4], e: it.transform[4] + (it.width||0), y: it.transform[5], size: Math.abs(it.transform[3]), s: it.str }))
+      .sort((a,b) => b.y - a.y || a.x - b.x);
+    const rows = [];
+    for(const it of items){ const r = rows.find(r => Math.abs(r.y - it.y) < Math.max(2, it.size*0.4)); if(r) r.items.push(it); else rows.push({ y: it.y, items: [it] }); }
+    const segs = [];
+    for(const r of rows){ r.items.sort((a,b) => a.x - b.x); let cur = null;
+      for(const it of r.items){ if(cur && it.x - cur.e < Math.max(4, it.size)){ cur.e = Math.max(cur.e, it.e); cur.s += (it.x - cur.e > 1 ? " " : "") + it.s; cur.size = Math.max(cur.size, it.size); }
+        else { cur = { x: it.x, e: it.e, y: r.y, size: it.size, s: it.s }; segs.push(cur); } } }
+    if(!segs.length) continue;
+    const count = {}; segs.forEach(g => { const k = Math.round(g.size*2)/2; count[k] = (count[k]||0) + g.s.length; });
+    const body = +Object.keys(count).sort((a,b) => count[b] - count[a])[0];
+    const textL = Math.min(...segs.filter(g => g.size >= body*0.8).map(g => g.x)), textR = Math.max(...segs.filter(g => g.size >= body*0.8).map(g => g.e)), mid = (textL + textR)/2;
+    const caps = segs.filter(g => /^\s*(?:fig\.?|figure)\s*(\d+)\s*[.:|]/i.test(g.s));
+    if(!caps.length) continue;
+    // pictures and drawn shapes, with their boxes in page units
+    const ops = await page.getOperatorList(), boxes = [];
+    let m = [1,0,0,1,0,0], pending = null; const stack = [];
+    const mul = (a, b) => [a[0]*b[0]+a[2]*b[1], a[1]*b[0]+a[3]*b[1], a[0]*b[2]+a[2]*b[3], a[1]*b[2]+a[3]*b[3], a[0]*b[4]+a[2]*b[5]+a[4], a[1]*b[4]+a[3]*b[5]+a[5]];
+    const box = (x0, y0, x1, y1) => { const P = [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].map(([x,y]) => [m[0]*x+m[2]*y+m[4], m[1]*x+m[3]*y+m[5]]);
+      return { x0: Math.min(...P.map(p=>p[0])), x1: Math.max(...P.map(p=>p[0])), y0: Math.min(...P.map(p=>p[1])), y1: Math.max(...P.map(p=>p[1])) }; };
+    const PAINT = new Set([OPS.stroke, OPS.closeStroke, OPS.fill, OPS.eoFill, OPS.fillStroke, OPS.eoFillStroke, OPS.closeFillStroke, OPS.closeEOFillStroke]);
+    const IMG = new Set([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject, OPS.paintImageXObjectRepeat, OPS.paintSolidColorImageMask]);
+    for(let i = 0; i < ops.fnArray.length; i++){
+      const f = ops.fnArray[i], a = ops.argsArray[i];
+      if(f === OPS.save) stack.push(m);
+      else if(f === OPS.restore) m = stack.pop() || [1,0,0,1,0,0];
+      else if(f === OPS.transform) m = mul(m, a);
+      else if(f === OPS.paintFormXObjectBegin){ stack.push(m); if(a && a[0]) m = mul(m, a[0]); }
+      else if(f === OPS.paintFormXObjectEnd) m = stack.pop() || [1,0,0,1,0,0];
+      else if(f === OPS.constructPath){ const mm = a[2]; pending = mm && isFinite(mm[0]) ? box(mm[0], mm[2], mm[1], mm[3]) : null; }
+      else if(PAINT.has(f)){ if(pending) boxes.push(pending); pending = null; }
+      else if(f === OPS.endPath) pending = null;
+      else if(IMG.has(f)) boxes.push(box(0, 0, 1, 1));
+    }
+    const shapes = boxes.filter(b => (b.x1-b.x0) + (b.y1-b.y0) > 3 && !((b.x1-b.x0) > W*0.95 && (b.y1-b.y0) > H*0.9));
+    let canvas = null, sc = 1;
+    for(const cap of caps){
+      const num = +cap.s.match(/(\d+)/)[1]; if(seen.has(num) || out.length >= maxFigs) continue;
+      const full = cap.x < mid - 10 && cap.e > mid + 10;
+      const cx0 = full ? textL : cap.e <= mid + 5 ? textL : mid, cx1 = full ? textR : cap.e <= mid + 5 ? mid : textR;
+      const capTop = cap.y + cap.size*0.9;
+      const overlaps = b => Math.min(b.x1, cx1) - Math.max(b.x0, cx0) > 2;
+      // body text above the caption stops the figure
+      const isText = g => g !== cap && g.size >= body*0.9 && (g.e - g.x) >= (cx1 - cx0)*0.45 && overlaps({ x0: g.x, x1: g.e });
+      const cand = shapes.filter(b => b.y0 >= capTop - 6 && b.y0 <= capTop + H*0.6 && overlaps(b)).sort((a,b) => a.y0 - b.y0);
+      let r = null;
+      for(const b of cand){
+        const from = r ? r.y1 : capTop;
+        if(b.y0 - from > (r ? 24 : 48)) break;
+        if(segs.some(g => isText(g) && g.y > from + 2 && g.y < b.y0 - 2)) break;
+        r = r ? { x0: Math.min(r.x0, b.x0), x1: Math.max(r.x1, b.x1), y0: r.y0, y1: Math.max(r.y1, b.y1) } : { ...b };
+      }
+      if(!r) continue;
+      // labels written just above the drawing belong to it
+      for(let k = 0; k < 4; k++){ const lab = segs.filter(g => !isText(g) && g !== cap && g.size < body*1.25 && g.y > r.y1 - 2 && g.y < r.y1 + 18 && g.e > r.x0 - 20 && g.x < r.x1 + 20);
+        if(!lab.length) break; lab.forEach(g => { r.y1 = Math.max(r.y1, g.y + g.size); r.x0 = Math.min(r.x0, g.x); r.x1 = Math.max(r.x1, g.e); }); }
+      if(r.y1 - capTop < 40) continue;
+      if(!canvas){ sc = Math.min(3, 2400 / W); const v = page.getViewport({ scale: sc }); canvas = document.createElement("canvas"); canvas.width = v.width; canvas.height = v.height;
+        const g = canvas.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, canvas.width, canvas.height); await page.render({ canvasContext: g, viewport: v }).promise; canvas._vp = v; }
+      const [px0, py0] = canvas._vp.convertToViewportPoint(Math.max(cx0 - 8, r.x0 - 8), r.y1 + 4), [px1, py1] = canvas._vp.convertToViewportPoint(Math.min(cx1 + 8, r.x1 + 8), capTop);
+      const pic = trimWhite(canvas, Math.min(px0,px1), Math.min(py0,py1), Math.abs(px1-px0), Math.abs(py1-py0));
+      if(pic){ out.push(pic); seen.add(num); }
+    }
+  }
+  return out;
+}
+// cut a part of the canvas, remove the white border, scale to at most 1400 px wide
+function trimWhite(src, x, y, w, h){
+  x = Math.max(0, Math.floor(x)); y = Math.max(0, Math.floor(y)); w = Math.min(src.width - x, Math.ceil(w)); h = Math.min(src.height - y, Math.ceil(h));
+  if(w < 40 || h < 40) return null;
+  const d = src.getContext("2d").getImageData(x, y, w, h).data, ink = (i) => d[i] < 235 || d[i+1] < 235 || d[i+2] < 235;
+  let t = h, b = -1, l = w, rr = -1, n = 0;
+  for(let j = 0; j < h; j++) for(let i = 0; i < w; i++) if(ink((j*w + i)*4)){ n++; if(j < t) t = j; if(j > b) b = j; if(i < l) l = i; if(i > rr) rr = i; }
+  if(b < 0 || n < w*h*0.02 || b - t < 30) return null;
+  const pad = 10, cw = rr - l + 1 + pad*2, ch = b - t + 1 + pad*2, k = Math.min(1, 1400 / cw);
+  const c = document.createElement("canvas"); c.width = Math.round(cw*k); c.height = Math.round(ch*k);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(src, x + l - pad, y + t - pad, cw, ch, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.88);
 }
 window.VIOLAB_ADMIN = { extractPDF: f => extractPDF(f), open: () => openLogin() };
 function paperUpload(){
@@ -303,7 +393,7 @@ function paperUpload(){
     $("ppStatus").textContent = "Reading the paper…";
     try{ const x = await extractPDF(file);
       const draft = { slug:"", title:x.title, year:x.year, preprint:!!x.arxiv && !x.venue, venue:x.venue ? `${x.venue}, ${x.year}` : (x.arxiv ? `arXiv preprint (${x.year})` : ""),
-        authors:x.authors.map(n => ({ name:n, url:"" })), brief:"", abstract:x.abstract, image:"", links:[], bibtex:"", doi:x.doi, topic:"", _pageImage:x.pageImage };
+        authors:x.authors.map(n => ({ name:n, url:"" })), brief:"", abstract:x.abstract, image:"", links:[], bibtex:"", doi:x.doi, topic:"", _figs:x.figures, _fromPdf:true };
       if(x.doi) draft.links.push({ kind:"Paper", url:"https://doi.org/"+x.doi });
       if(x.arxiv) draft.links.push({ kind:"arXiv", url:"https://arxiv.org/abs/"+x.arxiv });
       paperForm(draft, true);
@@ -311,10 +401,12 @@ function paperUpload(){
     }catch(e){ $("ppStatus").textContent = "Could not read this PDF ("+e.message+"). You can fill in the fields by hand."; }
   }
 }
+let figs = [];  // figures from the PDF of the paper being edited
 function linkValue(d, kind){ const l = (d.links||[]).find(l => l.kind === kind); return l ? l.url : ""; }
 function paperForm(p, isNew, origIn){
   const d = p ? JSON.parse(JSON.stringify(p)) : { slug:"", title:"", year:String(new Date().getFullYear()), preprint:false, venue:"", authors:[], brief:"", abstract:"", image:"", links:[], bibtex:"", doi:"", topic:"" };
   if(p && p._pageImage) d._pageImage = p._pageImage;
+    figs = (p && p._figs) || [];
   const orig = isNew ? null : (origIn || p);
   openModal(`<h2>${isNew ? "New paper" : "Edit paper"}</h2>
     ${field("Title", inp("fTitle", d.title))}
@@ -327,15 +419,33 @@ function paperForm(p, isNew, origIn){
     <h3>Links</h3>
     <div class="adm-row">${field("DOI", inp("fDoi", d.doi, "10.1109/TVCG.2026.xxxxx"))}${LINK_KINDS.map(([k,n]) => field(n, inp("fL_"+k.replace(/\s/g,""), linkValue(d,k), "https://…"))).join("")}</div>
     <h3>Picture</h3>
+    <div id="fFigs"></div>
     <div class="adm-pic">
-      <img id="fImg" alt="" ${APP.S && (d.image||d._pageImage) ? "" : "hidden"}>
-      <div>${field("Teaser image", `<input id="fImgFile" type="file" accept="image/*">`, d._pageImage ? "Now showing the top of page 1 of the PDF. You can choose a better teaser image." : "Choose the teaser figure of the paper.")}</div>
+      <img id="fImg" alt="" hidden>
+      <div>${field("Your own picture", `<input id="fImgFile" type="file" accept="image/*">`, "Use this if none of the figures from the PDF fits.")}
+      ${isNew && d._fromPdf ? "" : field("Read from the paper PDF", `<input id="fPdf" type="file" accept="application/pdf">`, "Finds the figures and the abstract in the PDF.")}</div>
     </div>
     ${field("BibTeX (optional)", area("fBib", d.bibtex, 4), "Leave empty to make one from the fields above.")}
     <div class="adm-actions"><button class="btn primary" type="button" id="fPrev">Preview</button><button class="btn" type="button" id="fCancel">Cancel</button></div>`, true);
-  let imgData = d._pageImage || null;
-  const curImg = d.image && window.IMAGES[d.image]; if(imgData || curImg){ $("fImg").src = imgData || curImg; $("fImg").hidden = false; }
-  $("fImgFile").onchange = async e => { const f = e.target.files[0]; if(!f) return; imgData = await readImage(f, 1400); $("fImg").src = imgData; $("fImg").hidden = false; };
+  let imgData = d._pageImage || (!d.image && figs[0]) || null;
+  const curImg = d.image && window.IMAGES[d.image];
+  const showImg = () => { const u = imgData || curImg; $("fImg").hidden = !u; if(u) $("fImg").src = u; };
+  // figures found in the PDF: click one to use it
+  const drawFigs = (fromPdf) => {
+    const box = $("fFigs");
+    if(figs.length) box.innerHTML = `<p class="adm-lead">${figs.length === 1 ? "One figure was" : figs.length + " figures were"} found in the PDF. Click the one to use as the teaser picture.</p>
+      <div class="adm-figs">${figs.map((u,i) => `<button type="button" class="adm-fig${u === imgData ? " on" : ""}" data-i="${i}" aria-label="Figure ${i+1}"><img src="${u}" alt=""></button>`).join("")}</div>`;
+    else box.innerHTML = fromPdf ? `<p class="adm-lead adm-warn">No figure was found in the PDF. Please choose a picture below.</p>` : "";
+    box.querySelectorAll(".adm-fig").forEach(b => b.onclick = () => { imgData = figs[+b.dataset.i]; box.querySelectorAll(".adm-fig").forEach(x => x.classList.toggle("on", x === b)); showImg(); });
+  };
+  drawFigs(d._fromPdf); showImg();
+  $("fImgFile").onchange = async e => { const f = e.target.files[0]; if(!f) return; imgData = await readImage(f, 1400); $("fFigs").querySelectorAll(".adm-fig").forEach(x => x.classList.remove("on")); showImg(); };
+  if($("fPdf")) $("fPdf").onchange = async e => { const f = e.target.files[0]; if(!f) return;
+    $("fFigs").innerHTML = `<p class="adm-lead">Reading the paper…</p>`;
+    try{ const x = await extractPDF(f); figs = x.figures; if(figs[0]) imgData = figs[0]; drawFigs(true); showImg();
+      if(x.abstract && !val("fAbs")){ $("fAbs").value = x.abstract; tell("Added the abstract and the figures from the PDF. Please check them."); }
+      else tell(x.abstract ? "Found the figures. The abstract field is not empty, so it was not changed." : "Found the figures in the PDF.");
+    }catch(err){ $("fFigs").innerHTML = ""; tell("Could not read this PDF ("+err.message+").", true); } };
   $("fCancel").onclick = closeModal;
   $("fPrev").onclick = () => {
     const title = val("fTitle"); if(!title){ tell("Please write the title.", true); return; }
@@ -347,7 +457,7 @@ function paperForm(p, isNew, origIn){
     if(out.doi && !out.links.some(l => l.kind === "Paper")) out.links.unshift({ kind:"Paper", url:"https://doi.org/"+out.doi });
     if(isNew || !out.slug){ let s = slugify(title.split(":")[0]), n = 2; while(S.pubs.some(x => x.slug === s && x !== orig)) s = slugify(title.split(":")[0])+"-"+(n++); out.slug = s; }
     out.bibtex = val("fBib") || makeBib(out);
-    delete out._pageImage;
+    delete out._pageImage; delete out._figs; delete out._fromPdf;
     if(imgData && imgData !== curImg){ const path = `images/papers/${out.slug}.jpg`; setImage(path, imgData); out.image = path; }
     paperPreview(out, orig);
   };
@@ -379,7 +489,7 @@ function paperPreview(out, orig){
   overlay.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { overlay.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === b)); $("pvPage").hidden = b.dataset.t !== "page"; $("pvList").hidden = b.dataset.t !== "list"; });
   overlay.querySelectorAll(".adm-preview a").forEach(a => a.addEventListener("click", e => e.preventDefault()));
   if(!orig) wireX();
-  $("pvBack").onclick = () => paperForm(Object.assign({}, out, { _pageImage: pendingImages[out.image] || null }), !orig, orig);
+  $("pvBack").onclick = () => paperForm(Object.assign({}, out, { _pageImage: pendingImages[out.image] || null, _figs: figs }), !orig, orig);
   $("pvOk").onclick = async () => {
     if(!orig) openX();
     const files = ["data/papers.json"];
