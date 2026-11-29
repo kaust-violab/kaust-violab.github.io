@@ -191,22 +191,19 @@ function renderNews(){
 function newsItemHTML(n,i){
   return `<article class="news-item" data-news="${i}"><a class="thumb" href="${n.paper?"#paper-"+n.paper:"#news"}" tabindex="-1">${img(n.images[0],n.title)}</a><div><time>${esc(n.date)}</time><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${n.paper?`<div class="btns"><a class="btn primary" href="#paper-${n.paper}">Read the paper</a>${((PUB[n.paper]||{links:[]}).links.find(l=>l.kind==="Code")||{}).url?`<a class="btn" href="${esc(PUB[n.paper].links.find(l=>l.kind==="Code").url)}" target="_blank" rel="noopener">${ICON.Code}GitHub</a>`:""}</div>`:""}</div></article>`;
 }
-// positions.json: { mode: closed | general | specific, positions: [...] }
+// positions.json: { general , specific, positions: [...] } 
 const PI_EMAIL="ivan.viola@kaust.edu.sa";
 function renderJoin(){
   const P=S.positions||{mode:"general",positions:[]};
   const list=(P.positions||[]).filter(p=>p.title);
-  const mode = P.mode==="specific" && !list.length ? "closed" : P.mode;
-  const general=`<p>Maybe we can include a general text here.</p>
-  <p>this case would be if we are not looking for a specific position but willing to discuss opportunities</p>`;
+  const mode = P.mode==="specific" && list.length ? "specific" : "general";
   let box;
-  if(mode==="closed") box=`<div class="callout" data-positions><h2>Open positions</h2><p>We don’t have open positions at the moment. Please check this page again later.</p>
-    <p class="muted">You are still welcome to write to us about future opportunities.</p><div class="btns"><a class="btn" href="mailto:${PI_EMAIL}">Contact Prof. Ivan Viola</a></div></div>`;
-  else if(mode==="specific") box=`<div data-positions><h2 class="group-h" style="margin-top:0">Open positions</h2>${list.map(p=>`<div class="callout pos">
+  if(mode==="specific") box=`<div data-positions><h2 class="group-h" style="margin-top:0">Open positions</h2>${list.map(p=>`<div class="callout pos">
       <h2>${esc(p.title)}</h2>${p.deadline?`<p class="pos-deadline">Apply by ${esc(p.deadline)}</p>`:""}
       ${String(p.text||"").split(/\n\n+/).map(x=>`<p>${esc(x)}</p>`).join("")}
       <div class="btns">${p.apply&&/^https?:/.test(p.apply)?`<a class="btn primary" href="${esc(p.apply)}" target="_blank" rel="noopener">How to apply</a>`:`<a class="btn primary" href="mailto:${esc(p.apply||PI_EMAIL)}">Email to apply</a>`}</div></div>`).join("")}</div>`;
-  else box=`<div class="callout" data-positions><h2>Open positions</h2>${general}<div class="btns"><a class="btn primary" href="mailto:${PI_EMAIL}">Email Prof. Ivan Viola</a></div></div>`;
+  else box=`<div class="callout" data-positions><h2>Work with us</h2><p class="lead">We will find a desk for brilliant minds who are also great humans.</p><p class="rest">If you do extraordinary work in visual computing (or other cool things) and are genuinely fun to work with, drop us a line. We especially encourage female candidates to reach out.</p>
+    <div class="btns"><a class="btn primary" href="mailto:${PI_EMAIL}">Email Prof. Ivan Viola</a></div></div>`;
   page("join").innerHTML=`<div class="page-head"><h1>Join us</h1><p>We are looking for curious people who like graphics, visualization and AI.</p></div>
   ${box}
   <div class="callout" style="margin-top:18px"><h2>Visit us</h2><p>Building 1 (Al Khawarizmi), Level 2, King Abdullah University of Science and Technology, Thuwal, Saudi Arabia.</p><div class="btns"><a class="btn" href="#">Walk through our floor in 3D</a></div></div>`;
