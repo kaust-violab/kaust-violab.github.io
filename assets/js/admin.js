@@ -206,8 +206,7 @@ function positionsForm(){
       ${field("How to apply", `<input data-k="apply" value="${esc(p.apply||"")}" placeholder="an email address or a link">`, "Empty = Ivan’s email.")}
       <button class="btn" type="button" data-del>Remove this position</button></div>`;
   openModal(`<h2>Open positions</h2><p class="adm-lead">Choose what the Join us page shows.</p>
-    <label class="adm-check"><input type="radio" name="pm" value="closed"${P.mode==="closed"?" checked":""}> <b>No open positions</b> (the page says we don’t have positions at the moment)</label>
-    <label class="adm-check"><input type="radio" name="pm" value="general"${P.mode==="general"?" checked":""}> <b>General invitation</b> (the text we have now, for MS, PhD, postdocs and research scientists)</label>
+    <label class="adm-check"><input type="radio" name="pm" value="general"${P.mode!=="specific"?" checked":""}> <b>General invitation</b> (“We will find a desk for brilliant minds who are also great humans…”)</label>
     <label class="adm-check"><input type="radio" name="pm" value="specific"${P.mode==="specific"?" checked":""}> <b>Specific positions</b> (write each position below)</label>
     <div id="posList">${P.positions.map(posHTML).join("")}</div>
     <button class="btn" type="button" id="posAdd">+ Add a position</button>
@@ -222,7 +221,7 @@ function positionsForm(){
     const mode = overlay.querySelector('input[name=pm]:checked').value, positions = read().filter(p => p.title);
     if(mode === "specific" && !positions.length){ tell("Please add at least one position with a title, or choose another option.", true); return; }
     S.positions = { mode, positions }; closeModal();
-    await save(mode === "closed" ? "Join us: no open positions" : mode === "general" ? "Join us: general invitation" : `Join us: ${positions.length} open position${positions.length>1?"s":""}`, ["data/positions.json"]);
+    await save(mode === "general" ? "Join us: general invitation" : `Join us: ${positions.length} open position${positions.length>1?"s":""}`, ["data/positions.json"]);
   };
 }
 
