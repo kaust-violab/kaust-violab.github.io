@@ -57,7 +57,7 @@
       "glasses": "none"
     }
   },
-    {
+  {
     "id": "dominik-engel",
     "name": "Dominik Engel",
     "role": "Research Scientist, Computer Science",
@@ -75,7 +75,7 @@
       "nanootzi"
     ],
     "web": "https://dominikengel.com/",
-      "seat": "office_2112"
+    "seat": "office_2112"
   },
   {
     "id": "alexandre-kouyoumdjian",
@@ -248,7 +248,7 @@
       "aivaluatexr",
       "llms-on-xr-loxr"
     ],
-     "email": "omar.mena@kaust.edu.sa",
+    "email": "omar.mena@kaust.edu.sa",
     "seat": "_2225_ws17"
   },
   {
@@ -361,7 +361,7 @@
   {
     "id": "yihan-zang",
     "name": "Yihan Zang",
-    "role": "M.S. Student, Electrical and Computer Engineering",
+    "role": "Ph.D. Student, Electrical and Computer Engineering",
     "group": "Students",
     "avatar": {
       "shirt": "#05b310",
