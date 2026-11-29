@@ -33,12 +33,12 @@ $("helpList").innerHTML = isTouch
 $("previewHint").textContent = isTouch ? "Tap to walk around and meet the team" : "Walk around with your keyboard and mouse";
 
 (function(){
-  const words=["Other cool things","Organisms","Optics","Objects","Observation","Omics","Optical Microscopy"], el=$("oword"); let i=0;
-  // reserve the height of the tallest word so the page doesn't jump
-  const h1=el.closest("h1");
-  const fit=()=>{ const cur=el.textContent; h1.style.minHeight=""; let max=0;
-    for(const w of words){ el.textContent=w; max=Math.max(max,h1.getBoundingClientRect().height); }
-    el.textContent=cur; h1.style.minHeight=Math.ceil(max)+"px"; };
+  const words=["Other cool things","Odometry","Optimization","Objects","Organisms","Occupancy","Opacity","Orientation","Orchestration","Operators","Open-Vocabulary"], el=$("oword"); let i=0;
+  // both lines stay on one row each: shrink the title until the longest word fits
+  const h1=el.closest("h1"), lines=h1.querySelectorAll(".tl");
+  const fit=()=>{ const cur=el.textContent; h1.style.fontSize=""; const room=h1.clientWidth; let max=0;
+    for(const w of words){ el.textContent=w; lines.forEach(l=>{ max=Math.max(max,l.getBoundingClientRect().width); }); }
+    el.textContent=cur; if(max>room) h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*room/max*0.98)+"px"; };
   fit(); addEventListener("resize",fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   if(reduceMotion) return;
   const BASE=words[0], others=words.slice(1);
@@ -319,17 +319,19 @@ function makeCharacter(o,label,seated){
 }
 // front/back/side frame relative to the camera
 const _v=new THREE.Vector3();
+const _pa=new THREE.Vector3(), _pb=new THREE.Vector3();
 function poseSprite(ch,facing,frame){
-  const fx=Math.sin(facing), fz=Math.cos(facing);
-  let dir, flip;
-  if(mapLike()){ dir = fz<-0.6?"back":fz>0.6?"front":"side"; flip = dir==="side" && fx<0; }
-  else {
-    _v.subVectors(ch.grp.position,camera.position); const vx=_v.x, vz=_v.z, l=Math.hypot(vx,vz)||1;
-    const dot=(fx*vx+fz*vz)/l, cross=(fx*vz-fz*vx)/l;
-    dir = dot>0.6?"back":dot<-0.6?"front":"side"; flip = dir==="side" && cross>0;
+   // pick the frame from where the walking direction points on screen, so it is right for any camera turn
+  const p=ch.grp.position;
+  _pa.set(p.x,0.7,p.z).project(camera); _pb.set(p.x+Math.sin(facing)*0.5,0.7,p.z+Math.cos(facing)*0.5).project(camera);
+  const dx=(_pb.x-_pa.x)*camera.aspect, dy=_pb.y-_pa.y, l=Math.hypot(dx,dy)||1;
+  const dir = dy/l>0.6?"back":dy/l<-0.6?"front":"side", flip = dir==="side" && dx<0;  // the side frame faces right
+  if(ch.dir!==dir||ch.frame!==frame||ch.flip!==flip){
+    // sprites ignore a negative scale, so walking left uses a mirrored copy of the texture
+    const f=ch.av.frames[dir][frame];
+    if(flip && !f.texL){ f.texL=f.tex.clone(); f.texL.repeat.x=-1; f.texL.offset.x=1; f.texL.needsUpdate=true; }
+    ch.sp.material.map=flip?f.texL:f.tex; ch.dir=dir; ch.frame=frame; ch.flip=flip;
   }
-  if(ch.dir!==dir||ch.frame!==frame){ ch.sp.material.map=ch.av.frames[dir][frame].tex; ch.dir=dir; ch.frame=frame; }
-  const sx=Math.abs(ch.sp.scale.x)*(flip?-1:1); ch.sp.scale.x=sx;
 }
 
 // members
@@ -737,7 +739,8 @@ function buildLabs(){
     addThing(g,"link",{title,link},new THREE.Vector3(45.2,0,z)); };
   const news=(SITE.news||[]).slice(0,3), P=SITE.positions||{mode:"general",positions:[]};
   board(18.4,"News",news.flatMap(n=>[n.title,n.date]).slice(0,6),"#news","#5B5FC7");
-  const jl = P.mode==="closed" ? ["No open positions at the moment.","Check again later, or write to us."] : P.mode==="specific" ? (P.positions||[]).slice(0,3).flatMap(p=>[p.title,p.deadline?("Apply by "+p.deadline):""]) : ["We welcome MS and PhD students,","postdocs and research scientists."];
+  const openPos=(P.positions||[]).filter(p=>p.title);
+  const jl = P.mode==="specific" && openPos.length ? openPos.slice(0,3).flatMap(p=>[p.title,p.deadline?("Apply by "+p.deadline):""]) : ["A desk for brilliant minds","who are also great humans."];
   board(23.4,"Join us",jl.concat(["Click to read more"]),"#join","#2FBF7A");
   labsBuilt=true;
 }
@@ -977,7 +980,12 @@ function tick(){
   if(mode==="lab") updatePlayer(dt);
   computePreview(dt); computeLab(dt,mode!=="lab");
   if(mode==="preview"){ camera.position.copy(prevPos); curLook.copy(prevLook); }
-  else if(mode==="lab"){ camera.position.copy(labPos); curLook.copy(labLook); }
+  else if(mode==="lab"){ camera.position.copy(labPos); curLook.copy(labLook);
+    // map from above: move the camera in whole screen pixels, so the pixel-art floor does not shimmer while walking
+    if(VIEW==="auto" && autoK<0.001 && canvas.height>0){
+      const px=2*labPos.distanceTo(labLook)*Math.tan(THREE.MathUtils.degToRad(MAP_FOV/2))/canvas.height;
+      const sx=Math.round(curLook.x/px)*px-curLook.x, sz=Math.round(curLook.z/px)*px-curLook.z;
+      curLook.x+=sx; curLook.z+=sz; camera.position.x+=sx; camera.position.z+=sz; } }
   else{
     const dur=reduceMotion?0.001:1.5; trans=mode==="toLab"?Math.min(1,trans+dt/dur):Math.max(0,trans-dt/dur);
     const e=ease(trans); camera.position.lerpVectors(prevPos,labPos,e); curLook.lerpVectors(prevLook,labLook,e);
@@ -987,7 +995,9 @@ function tick(){
   { const fv = mode==="lab" ? labFov : mode==="preview" ? MAP_FOV : MAP_FOV+(labFov-MAP_FOV)*ease(trans);
     const dd=camera.position.distanceTo(curLook), nn=clamp(dd*0.04,0.1,6);
     if(Math.abs(camera.near-nn)>0.01 || Math.abs(camera.fov-fv)>0.01){ camera.near=nn; camera.fov=fv; camera.updateProjectionMatrix(); }
-    deskMesh.userData.edges.visible=furnMesh.userData.edges.visible = is2D() || dd*Math.tan(THREE.MathUtils.degToRad(fv/2))<16.5; }
+    // desk outlines only when close enough, a small band so they don't blink at the limit
+    const span=dd*Math.tan(THREE.MathUtils.degToRad(fv/2)), ed=deskMesh.userData.edges;
+    ed.visible=furnMesh.userData.edges.visible = is2D() || (ed.visible ? span<17.5 : span<15.5); }
   // name tags keep the same size on screen whatever the lens
   if(!is2D()){ const tk=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/Math.tan(THREE.MathUtils.degToRad(20));
     [visitor,...people.map(m=>m._ch)].forEach(ch=>{ if(!ch) return; const a=ch.tag.userData.aspect; ch.tag.scale.set(TAG_H*a*tk,TAG_H*tk,1); });
