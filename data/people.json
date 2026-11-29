@@ -396,7 +396,7 @@
   {
     "id": "xinyu-liu",
     "name": "Xinyu Liu",
-    "role": "M.S. Student, Computer Science",
+    "role": "Ph.D. Student, Computer Science",
     "group": "Students",
     "research": "Computer science, graphics and visualization",
     "papers": [
@@ -404,7 +404,14 @@
       "aivaluatexr",
       "llms-on-xr-loxr"
     ],
-    "seat": "_2106_ws21"
+    "seat": "_2106_ws21",
+    "avatar": {
+      "shirt": "#5b5fc7",
+      "pants": "#34395f",
+      "hat": "none",
+      "hatColor": "#e0823a",
+      "glasses": "none"
+    }
   },
   {
     "id": "dilara-bayraktar",
