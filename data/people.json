@@ -11,11 +11,11 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
+      "biologically-driven-coral-growth-reconst",
       "efficientmonohair-2",
       "arcol",
       "vista",
       "d4gs",
-      "efficientmonohair",
       "rara-clipper",
       "clickaixr",
       "nanouniverse",
@@ -66,7 +66,6 @@
       "arcol",
       "vista",
       "d4gs",
-      "efficientmonohair",
       "rara-clipper",
       "clickaixr",
       "difftem",
@@ -127,6 +126,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/alexandra-irger",
     "research": "Scientific visualization, computer graphics, machine learning",
     "papers": [
+      "biologically-driven-coral-growth-reconst",
       "voice"
     ],
     "avatar": {
@@ -148,7 +148,6 @@
       "efficientmonohair-2",
       "vista",
       "d4gs",
-      "efficientmonohair",
       "rara-clipper"
     ],
     "email": "da.li@kaust.edu.sa",
