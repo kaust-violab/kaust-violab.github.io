@@ -11,6 +11,7 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
+      "efficientmonohair-2",
       "arcol",
       "vista",
       "d4gs",
@@ -61,6 +62,7 @@
     "group": "Research Scientists",
     "research": "Computer science, graphics and visualization",
     "papers": [
+      "efficientmonohair-2",
       "arcol",
       "vista",
       "d4gs",
@@ -143,6 +145,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/da-li",
     "research": "Computer graphics, scientific visualization, machine learning",
     "papers": [
+      "efficientmonohair-2",
       "vista",
       "d4gs",
       "efficientmonohair",
@@ -159,6 +162,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/deng-luo",
     "research": "Bioinformatics, artificial intelligence, nanovisualization",
     "papers": [
+      "efficientmonohair-2",
       "voice",
       "difffit",
       "modeling-in-the-time-of-covid-19"
