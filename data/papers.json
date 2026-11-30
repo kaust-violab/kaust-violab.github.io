@@ -742,6 +742,51 @@
     "topic": "conv"
   },
   {
+    "slug": "towards-differentiable-electron-microsco",
+    "title": "Towards Differentiable Electron Microscopy Simulation: Methods and Applications",
+    "year": "2024",
+    "preprint": false,
+    "venue": "IEEE Pacific Visualization (PacificVis)",
+    "authors": [
+      {
+        "name": "Ngan Nguyen",
+        "url": ""
+      },
+      {
+        "name": "Feng Liang",
+        "url": ""
+      },
+      {
+        "name": "Dominik Engel",
+        "url": ""
+      },
+      {
+        "name": "Ciril Bohak",
+        "url": ""
+      },
+      {
+        "name": "Ondrej Strnad",
+        "url": ""
+      },
+      {
+        "name": "Timo Ropinski",
+        "url": ""
+      }
+    ],
+    "brief": "We propose a new microscopy simulation system that can depict atomistic models in a micrograph visual style, similar to physical electron microscopy imaging results. This system is scalable, able to represent the simulation of electron microscopy of twenty complex viral particles, and synthesizes the image faster than previous approaches.",
+    "abstract": "We propose a new microscopy simulation system that can depict atomistic models in a micrograph visual style, similar to physical electron microscopy imaging results. This system is scalable, able to represent the simulation of electron microscopy of twenty complex viral particles, and synthesizes the image faster than previous approaches. Additionally, the simulator is differentiable in the deterministic and stochastic stages that form signal and noise representations in the micrograph. This allows for solving inverse problems by means of optimization and thus allows for the generation of microscopy simulations using parameter settings estimated from real data. We demonstrate this capability through two applications: (1) estimating the parameters of the modulation transfer function defining the detector properties of the simulated and real micrographs and (2) denoising the real data based on parameters optimized from the simulated examples using gradient descent. While current simulators * e-mail: ngan.nguyen@kaust.edu.sa, shared first authorship † e-mail: feng.liang@kaust.edu.sa, shared first authorship 2024 IEEE 17th Pacific Visualization Conference (PacificVis) | 979-8-3503-9380-4/24/$31.00",
+    "image": "images/papers/towards-differentiable-electron-microsco.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1109/PacificVis60374.2024.00016"
+      }
+    ],
+    "bibtex": "@inproceedings{nguyen2024towards,\n  title={Towards Differentiable Electron Microscopy Simulation: Methods and Applications},\n  author={Ngan Nguyen and Feng Liang and Dominik Engel and Ciril Bohak and Ondrej Strnad and Timo Ropinski},\n  booktitle={IEEE Pacific Visualization (PacificVis)},\n  year={2024},\n  doi={10.1109/PacificVis60374.2024.00016}\n}",
+    "doi": "10.1109/PacificVis60374.2024.00016",
+    "topic": ""
+  },
+  {
     "slug": "difffit",
     "title": "DiffFit: Visually-Guided Differentiable Fitting of Molecule Structures to Cryo-EM Map",
     "year": "2024",
