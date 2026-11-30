@@ -1,42 +1,5 @@
 [
   {
-    "slug": "q-t-c-clip-f",
-    "title": "Q, -T, C, CLIP F",
-    "year": "2026",
-    "preprint": true,
-    "venue": "arXiv preprint (2026)",
-    "authors": [
-      {
-        "name": "UERY IME ALIBRATION OF",
-        "url": ""
-      },
-      {
-        "name": "EATURES FOR",
-        "url": ""
-      },
-      {
-        "name": "D S",
-        "url": ""
-      },
-      {
-        "name": "PEN OCABULARY",
-        "url": ""
-      }
-    ],
-    "brief": "Lifting vision-language features such as CLIP into 3D Gaussian reconstructions enables open-vocabulary segmentation through natural-language queries. Although CLIP represents a broad range of semantic concepts, the lifted features of individual scenes can exhibit strong directional concentration, while raw cosine similarity does not account for the scene-specific feature distribution.",
-    "abstract": "Lifting vision-language features such as CLIP into 3D Gaussian reconstructions enables open-vocabulary segmentation through natural-language queries. Although CLIP represents a broad range of semantic concepts, the lifted features of individual scenes can exhibit strong directional concentration, while raw cosine similarity does not account for the scene-specific feature distribution. We show that substantial segmentation gains can be obtained by changing how a fixed lifted feature field is compared with text. Our method partially subtracts a shared scene direction from visual features and text prototypes and whitens text prototypes using a fixed reference vocabulary of generic terms. It then uses soft clustering for multiclass prediction and CSLS with a relevance margin against the reference vocabulary for single-query prediction. Beyond reducing directional concentration, scene centering improves class-relative feature separation in every evaluated scene. Across seven lifting methods and four datasets, the resulting query-time calibration consistently improves mean intersection over union in both multiclass and single-query segmentation. These gains require no retraining, source-image re-encoding, or feature re-lifting, demonstrating the value of scene-conditioned comparison for making better use of existing lifted representations. Language-aligned Gaussian scene Lifted CLIP features Query-time calibration 100 Feature Calibration Score Calibration Reference Vocabulary object texture stuff RGB GT Raw arXiv:2610.30908v1 [cs.CV] 22 Oct 2026 Figure 1: Method Overview. Starting from a Gaussian scene with lifted CLIP features, we calibrate the scene and text query features using centering and text-whitening, based on a reference vocabulary. Instead of plain query-scene similarities, we further calibrate the similarity scores using soft clustering for multi-class and CSLS with a relevance margin for single-query. Our calibration results in increased class-relative separation, as visualized in the similarity maps on the bottom. Our final predictions achieve substantial improvements in segmentation mIoU for both multi-class (visualized in bar chart) and single class. ∗ shared first-authorship 2 1 2 Open-Vocabulary mIoU 89.80 Raw Gain +19 . 01 +26 . 9 % 65.67 +16 . 57 80 +33 . 8 % 60 39.37 +12 . 50 +46 . 5 % 23.74 40 +3 . 81 70.79 +19 . 2 % 49.09 20 26.87 19.92 0 3D-OVS LERF-OVS ScanNet ScanNet++ Calibrated 1 Preprint",
-    "image": "images/papers/q-t-c-clip-f.jpg",
-    "links": [
-      {
-        "kind": "arXiv",
-        "url": "https://arxiv.org/abs/2610.30908"
-      }
-    ],
-    "bibtex": "@inproceedings{of2026q,\n  title={Q, -T, C, CLIP F},\n  author={UERY IME ALIBRATION OF and EATURES FOR and D S and PEN OCABULARY},\n  booktitle={arXiv preprint (2026)},\n  year={2026}\n}",
-    "doi": "",
-    "topic": ""
-  },
-  {
     "slug": "vista",
     "title": "VISTA: Differentiable Viewpoint Planning for Long-Horizon Task Visualization",
     "year": "2026",
@@ -260,6 +223,59 @@
     "bibtex": "@misc{alharbi2024nanouniverse,\nauthor={Ruwayda Alharbi and Ondřej Strnad and Markus Hadwiger and Ivan Viola},\ntitle={Nanouniverse: Virtual Instancing of Structural Detail and Adaptive Shell Mapping},\nyear={2024},\neprint={2404.05116},\narchivePrefix={arXiv},\nprimaryClass={cs.GR}}",
     "doi": "",
     "topic": "scale"
+  },
+  {
+    "slug": "arcol",
+    "title": "ARCOL: Aspect Ratio Constrained Orthogonal Layout",
+    "year": "2026",
+    "preprint": false,
+    "venue": "Computer Graphics Forum, 2026",
+    "authors": [
+      {
+        "name": "Zainab Alsuwaykit",
+        "url": ""
+      },
+      {
+        "name": "Yousef Rajeh",
+        "url": ""
+      },
+      {
+        "name": "Alexandre Kouyoumdjian",
+        "url": ""
+      },
+      {
+        "name": "Steve Kieffer",
+        "url": ""
+      },
+      {
+        "name": "Dominik Engel",
+        "url": ""
+      },
+      {
+        "name": "Sara Di Bartolomeo",
+        "url": ""
+      },
+      {
+        "name": "Martin Nöllenburg",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      }
+    ],
+    "brief": "Orthogonal graph layout algorithms aim to produce clear, compact, and readable network diagrams by arranging nodes and edges along horizontal and vertical lines, while minimizing bends and crossings. Most existing orthogonal layout methods focus primarily on quality criteria such as area usage, total edge length, and bend minimization.",
+    "abstract": "Orthogonal graph layout algorithms aim to produce clear, compact, and readable network diagrams by arranging nodes and edges along horizontal and vertical lines, while minimizing bends and crossings. Most existing orthogonal layout methods focus primarily on quality criteria such as area usage, total edge length, and bend minimization. Explicitly controlling the global aspect ratio (AR) of the resulting layout is as of now unexplored. Existing orthogonal layout methods offer no control over the resulting AR and their rigid geometric constraints make adaptation of finished layouts difficult. With the increasing variety of aspect ratios encountered in daily life, from wide monitors to tall mobile devices or fixed-size interface panels, there is a clear need for aspect ratio control in orthogonal layout methods. To tackle this issue, we introduce Aspect Ratio-Constrained Orthogonal Layout (ARCOL). Building upon the Human-like Orthogonal Layout Algorithm (HOLA) [KDMW16], we integrate aspect ratio at two different stages: (1) into the stress minimization phase, as a soft constraint, allowing the layout algorithm to gently guide node positions toward a specified target AR, while preserving visual clarity and topological faithfulness; and (2) into the tree reattachment phase, where we modify the cost function to favor placements that improve the AR. We evaluate our approach through quantitative evaluation and a user study, as well as expert interviews. Our evaluations show that ARCOL produces balanced and space efficient orthogonal layouts across diverse aspect ratios.",
+    "image": "images/papers/arcol.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1111/cgf.7043"
+      }
+    ],
+    "bibtex": "@article{alsuwaykit2026arcol,\n  title={ARCOL: Aspect Ratio Constrained Orthogonal Layout},\n  author={Zainab Alsuwaykit and Yousef Rajeh and Alexandre Kouyoumdjian and Steve Kieffer and Dominik Engel and Sara Di Bartolomeo and Martin Nöllenburg and Ivan Viola},\n  journal={Computer Graphics Forum},\n  year={2026},\n  doi={10.1111/cgf.7043}\n}",
+    "doi": "10.1111/cgf.7043",
+    "topic": ""
   },
   {
     "slug": "chat-modeling",
