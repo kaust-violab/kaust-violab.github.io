@@ -1,5 +1,46 @@
 [
   {
+    "slug": "d4gs",
+    "title": "D4GS: Efficient Gaussian Splatting SLAM with Depth Priors",
+    "year": "2026",
+    "preprint": true,
+    "venue": "arXiv preprint (2026)",
+    "authors": [
+      {
+        "name": "Da Li",
+        "url": ""
+      },
+      {
+        "name": "Yihan Zang",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      },
+      {
+        "name": "Zeyu Wang",
+        "url": ""
+      },
+      {
+        "name": "Dominik Engel",
+        "url": ""
+      }
+    ],
+    "brief": "Achieving high-quality reconstruction and responsive camera tracking remains challenging for monocular RGB Gaussian splatting SLAM under a limited optimization budget. We present an online system that addresses this challenge by combining learned geometric priors with explicit geometric camera tracking, which efficiently performs camera tracking while maintaining the map to keep the predicted depth scale consistent.",
+    "abstract": "Achieving high-quality reconstruction and responsive camera tracking remains challenging for monocular RGB Gaussian splatting SLAM under a limited optimization budget. We present an online system that addresses this challenge by combining learned geometric priors with explicit geometric camera tracking, which efficiently performs camera tracking while maintaining the map to keep the predicted depth scale consistent. A frozen depth model serves as a virtual RGB-D sensor, providing depth estimation from monocular video. An explicit geometric solver then estimates camera pose through feature reprojection, and a streaming Gaussian mapper integrates the resulting observations into a dense scene representation. Extensive experiments on indoor and outdoor datasets show that our method significantly improves reconstruction quality over existing approaches, achieving over 10 FPS on a single RTX 4090 and delivering almost twice the throughput of the evaluated fastest prior SLAM systems on the 7-Scenes dataset.",
+    "image": "images/papers/d4gs.jpg",
+    "links": [
+      {
+        "kind": "arXiv",
+        "url": "https://arxiv.org/abs/2610.36853"
+      }
+    ],
+    "bibtex": "@inproceedings{li2026d4gs,\n  title={D4GS: Efficient Gaussian Splatting SLAM with Depth Priors},\n  author={Da Li and Yihan Zang and Ivan Viola and Zeyu Wang and Dominik Engel},\n  booktitle={arXiv preprint (2026)},\n  year={2026}\n}",
+    "doi": "",
+    "topic": ""
+  },
+  {
     "slug": "efficientmonohair",
     "title": "EfficientMonoHair: Fast Strand-Level Reconstruction from Monocular Video via Multi-View Direction Fusion",
     "year": "2026",
@@ -172,50 +213,6 @@
     "topic": "conv"
   },
   {
-    "slug": "rara-clipper",
-    "title": "RaRa Clipper: A Clipper for Gaussian Splatting Based on Ray Tracer and Rasterizer",
-    "year": "2025",
-    "preprint": false,
-    "venue": "SIGGRAPH Asia 2025",
-    "authors": [
-      {
-        "name": "Da Li",
-        "url": "https://cemse.kaust.edu.sa/profiles/da-li"
-      },
-      {
-        "name": "Donggang Jia",
-        "url": "https://cemse.kaust.edu.sa/people/person/donggang-jia"
-      },
-      {
-        "name": "Yousef Rajeh"
-      },
-      {
-        "name": "Dominik Engel",
-        "url": "https://dominikengel.com/"
-      },
-      {
-        "name": "Ivan Viola",
-        "url": "https://cemse.kaust.edu.sa/profiles/ivan-viola"
-      }
-    ],
-    "brief": "A hybrid of rasterization and ray tracing that clips Gaussian Splatting scenes smoothly and in real time, tested on general, hair-strand and multi-layer Gaussians.",
-    "abstract": "",
-    "image": "",
-    "links": [
-      {
-        "kind": "arXiv",
-        "url": "https://arxiv.org/abs/2506.20202"
-      },
-      {
-        "kind": "PDF",
-        "url": "https://arxiv.org/pdf/2506.20202"
-      }
-    ],
-    "bibtex": "@misc{raraclipper,\n  title={RaRa Clipper: A Clipper for Gaussian Splatting Based on Ray Tracer and Rasterizer},\n  author={Da Li and Donggang Jia and Yousef Rajeh and Dominik Engel and Ivan Viola},\n  year={2025},\n  eprint={2506.20202},\n  archivePrefix={arXiv},\n  primaryClass={cs.GR}\n}",
-    "doi": "",
-    "topic": "recon"
-  },
-  {
     "slug": "aivaluatexr",
     "title": "AIvaluateXR: An Evaluation Framework for On-Device AI in XR with Benchmarking Results",
     "year": "2026",
@@ -275,6 +272,50 @@
     "bibtex": "",
     "doi": "",
     "topic": "conv"
+  },
+  {
+    "slug": "rara-clipper",
+    "title": "RaRa Clipper: A Clipper for Gaussian Splatting Based on Ray Tracer and Rasterizer",
+    "year": "2025",
+    "preprint": false,
+    "venue": "SIGGRAPH Asia 2025",
+    "authors": [
+      {
+        "name": "Da Li",
+        "url": "https://cemse.kaust.edu.sa/profiles/da-li"
+      },
+      {
+        "name": "Donggang Jia",
+        "url": "https://cemse.kaust.edu.sa/people/person/donggang-jia"
+      },
+      {
+        "name": "Yousef Rajeh"
+      },
+      {
+        "name": "Dominik Engel",
+        "url": "https://dominikengel.com/"
+      },
+      {
+        "name": "Ivan Viola",
+        "url": "https://cemse.kaust.edu.sa/profiles/ivan-viola"
+      }
+    ],
+    "brief": "A hybrid of rasterization and ray tracing that clips Gaussian Splatting scenes smoothly and in real time, tested on general, hair-strand and multi-layer Gaussians.",
+    "abstract": "",
+    "image": "",
+    "links": [
+      {
+        "kind": "arXiv",
+        "url": "https://arxiv.org/abs/2506.20202"
+      },
+      {
+        "kind": "PDF",
+        "url": "https://arxiv.org/pdf/2506.20202"
+      }
+    ],
+    "bibtex": "@misc{raraclipper,\n  title={RaRa Clipper: A Clipper for Gaussian Splatting Based on Ray Tracer and Rasterizer},\n  author={Da Li and Donggang Jia and Yousef Rajeh and Dominik Engel and Ivan Viola},\n  year={2025},\n  eprint={2506.20202},\n  archivePrefix={arXiv},\n  primaryClass={cs.GR}\n}",
+    "doi": "",
+    "topic": "recon"
   },
   {
     "slug": "midsurfer",
