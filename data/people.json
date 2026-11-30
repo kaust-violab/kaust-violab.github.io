@@ -11,6 +11,7 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
+      "cocryovis",
       "hyperlabels",
       "trends-opportunities-in-visualization-fo",
       "bagginghook",
@@ -324,6 +325,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/ciril-bohak",
     "research": "Data visualisation, point cloud",
     "papers": [
+      "cocryovis",
       "towards-differentiable-electron-microsco",
       "midsurfer",
       "difftem",
