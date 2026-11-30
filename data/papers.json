@@ -283,7 +283,7 @@
     ],
     "bibtex": "@inproceedings{li2025rara,\n  title={RaRa Clipper: A Clipper for Gaussian Splatting Based on Ray Tracer and Rasterizer},\n  author={Da Li and Donggang Jia and Yousef Rajeh and Dominik Engel and Ivan Viola},\n  booktitle={arXiv preprint (2025)},\n  year={2025}\n}",
     "doi": "",
-    "topic": ""
+    "topic": "recon"
   },
   {
     "slug": "nanouniverse",
@@ -1814,6 +1814,55 @@
     ],
     "bibtex": "@inbook{Viola_2020,\nauthor = {I. Viola and M. Chen and T. Isenberg},\ntitle = {Visual Abstraction},\nbookTitle = {Foundations of Data Visualization},\nyear = {2020},\npages = {15--37},\nisbn = {978-3-030-34444-3},\ndoi = {10.1007/978-3-030-34444-3_2},\nurl = {https://doi.org/10.1007/978-3-030-34444-3_2},\n}",
     "doi": "10.1007/978-3-030-34444-3_2",
+    "topic": ""
+  },
+  {
+    "slug": "data-driven-colormap-optimization-for-2d-2",
+    "title": "Data-Driven Colormap Optimization for 2D Scalar Field Visualization",
+    "year": "2019",
+    "preprint": false,
+    "venue": "",
+    "authors": [
+      {
+        "name": "Qiong Zeng",
+        "url": ""
+      },
+      {
+        "name": "Yinqiao Wang",
+        "url": ""
+      },
+      {
+        "name": "Jian Zhang",
+        "url": ""
+      },
+      {
+        "name": "Wenting Zhang",
+        "url": ""
+      },
+      {
+        "name": "Changhe Tu",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      },
+      {
+        "name": "Yunhai Wang",
+        "url": ""
+      }
+    ],
+    "brief": "Colormapping is an effective and popular visual representation to analyze data patterns for 2D scalar fields. Scientists usually adopt a default colormap and adjust it to fit data in a trial-and-error process.",
+    "abstract": "Colormapping is an effective and popular visual representation to analyze data patterns for 2D scalar fields. Scientists usually adopt a default colormap and adjust it to fit data in a trial-and-error process. Even though a few colormap design rules and measures are proposed, there is no automatic algorithm to directly optimize a default colormap for better revealing spatial patterns hidden in unevenly distributed data, especially the boundary characteristics. To fill this gap, we conduct a pilot study with six domain experts and summarize three requirements for automated colormap adjustment. We formulate the colormap adjustment as a nonlinear constrained optimization problem, and develop an efficient GPU-based implementation accompanying with a few interactions. We demonstrate the usefulness of our method with two case studies.",
+    "image": "images/papers/data-driven-colormap-optimization-for-2d-2.jpg",
+    "links": [
+      {
+        "kind": "PDF",
+        "url": "https://qiongzn.github.io/files/coloropt.pdf"
+      }
+    ],
+    "bibtex": "@inproceedings{zeng2019data,\n  title={Data-Driven Colormap Optimization for 2D Scalar Field Visualization},\n  author={Qiong Zeng and Yinqiao Wang and Jian Zhang and Wenting Zhang and Changhe Tu and Ivan Viola and Yunhai Wang},\n  booktitle={},\n  year={2019}\n}",
+    "doi": "",
     "topic": ""
   },
   {
