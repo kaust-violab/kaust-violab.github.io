@@ -413,6 +413,103 @@
     "topic": "conv"
   },
   {
+    "slug": "spydirect",
+    "title": "SpyDirect: A Novel Biofunctionalization Method for High Stability and Longevity of Electronic Biosensors",
+    "year": "2025",
+    "preprint": false,
+    "venue": "",
+    "authors": [
+      {
+        "name": "Keying Guo",
+        "url": ""
+      },
+      {
+        "name": "Raik Grünberg",
+        "url": ""
+      },
+      {
+        "name": "Yuxiang Ren",
+        "url": ""
+      },
+      {
+        "name": "Tianrui Chang",
+        "url": ""
+      },
+      {
+        "name": "Shofarul Wustoni",
+        "url": ""
+      },
+      {
+        "name": "Ondrej Strnad",
+        "url": ""
+      },
+      {
+        "name": "Anil Koklu",
+        "url": ""
+      },
+      {
+        "name": "Escarlet Díaz-Galicia",
+        "url": ""
+      },
+      {
+        "name": "Jessica Parrado Agudelo",
+        "url": ""
+      },
+      {
+        "name": "Victor Druet",
+        "url": ""
+      },
+      {
+        "name": "Tania Cecilia Hidalgo Castillo",
+        "url": ""
+      },
+      {
+        "name": "Maximilian Moser",
+        "url": ""
+      },
+      {
+        "name": "David Ohayon",
+        "url": ""
+      },
+      {
+        "name": "Adel Hama",
+        "url": ""
+      },
+      {
+        "name": "Ashraf Dada",
+        "url": ""
+      },
+      {
+        "name": "Iain McCulloch",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      },
+      {
+        "name": "Stefan T. Arold",
+        "url": ""
+      },
+      {
+        "name": "Sahika Inal",
+        "url": ""
+      }
+    ],
+    "brief": "We present an open-source framework, SynopFrame, that allows DNA nanotechnology (DNA-nano) experts\nto analyze and understand molecular dynamics simulation trajectories of their designs. We use a multiscale\nmulti-dimensional abstraction space, connect the representations to a projected conformational space plot of\nthe structure’s temporal sequence, and thus enable experts to analyze the dynamics of their structural designs\nand, specifically, failure cases of the assembly.",
+    "abstract": "We present an open-source framework, SynopFrame, that allows DNA nanotechnology (DNA-nano) experts\nto analyze and understand molecular dynamics simulation trajectories of their designs. We use a multiscale\nmulti-dimensional abstraction space, connect the representations to a projected conformational space plot of\nthe structure’s temporal sequence, and thus enable experts to analyze the dynamics of their structural designs\nand, specifically, failure cases of the assembly. In addition, our time-dependent abstraction representation\nallows the biologists, for the first time in a smooth and structurally clear way, to identify and observe temporal\ntransitions of a DNA-nano design from one configuration to another, and to highlight important periods of the\nsimulation for further analysis. We realize SynopFrame as a dashboard of the different synchronized 3D spatial\nand 2D schematic visual representations, with a color overlay to show essential properties such as the status\nof hydrogen bonds. The linking of the spatial, schematic, and abstract views ensures that users can effectively\nanalyze the high-frequency motion. We also categorize the status of the hydrogen bonds into a new format to\nallow us to color-encode it and overlay it on the representations. To demonstrate the utility of SynopFrame,\nwe describe example usage scenarios and report user feedback",
+    "image": "images/papers/spydirect.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1002/advs.202306716"
+      }
+    ],
+    "bibtex": "@inproceedings{guo2025spydirect,\n  title={SpyDirect: A Novel Biofunctionalization Method for High Stability and Longevity of Electronic Biosensors},\n  author={Keying Guo and Raik Grünberg and Yuxiang Ren and Tianrui Chang and Shofarul Wustoni and Ondrej Strnad and Anil Koklu and Escarlet Díaz-Galicia and Jessica Parrado Agudelo and Victor Druet and Tania Cecilia Hidalgo Castillo and Maximilian Moser and David Ohayon and Adel Hama and Ashraf Dada and Iain McCulloch and Ivan Viola and Stefan T. Arold and Sahika Inal},\n  booktitle={},\n  year={2025},\n  doi={10.1002/advs.202306716}\n}",
+    "doi": "10.1002/advs.202306716",
+    "topic": ""
+  },
+  {
     "slug": "biologically-driven-coral-growth-reconst",
     "title": "Biologically Driven Coral Growth Reconstruction",
     "year": "2025",
