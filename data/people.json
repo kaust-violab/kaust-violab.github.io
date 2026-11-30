@@ -11,10 +11,7 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
-      "splatscout",
-      "normlift",
       "efficientmonohair",
-      "arcol",
       "rara-clipper",
       "clickaixr",
       "nanouniverse",
@@ -39,14 +36,12 @@
       "adenita",
       "homomorphic-encrypted-volume-rendering",
       "visual-abstraction",
-      "hyperlabels",
       "multi-scale-procedural-animations-of-mic",
       "scale-trotter",
       "metabopolis",
       "data-driven-colormap-optimization-for-2d",
       "parallel-generation-and-visualization-of",
-      "multiscale-molecular-visualization",
-      "cuttlefish"
+      "multiscale-molecular-visualization"
     ],
     "avatar": {
       "shirt": "#5b5fc7",
@@ -63,10 +58,7 @@
     "group": "Research Scientists",
     "research": "Computer science, graphics and visualization",
     "papers": [
-      "splatscout",
-      "normlift",
       "efficientmonohair",
-      "arcol",
       "rara-clipper",
       "clickaixr",
       "difftem",
@@ -144,8 +136,6 @@
     "web": "https://cemse.kaust.edu.sa/profiles/da-li",
     "research": "Computer graphics, scientific visualization, machine learning",
     "papers": [
-      "splatscout",
-      "normlift",
       "efficientmonohair",
       "rara-clipper"
     ],
@@ -279,7 +269,6 @@
     "web": "https://cemse.kaust.edu.sa/profiles/zainab-alsuwaykit",
     "research": "Computer science, graphics and visualization",
     "papers": [
-      "arcol",
       "difffit"
     ],
     "email": "zainab.alsuwaykit@kaust.edu.sa",
@@ -372,10 +361,7 @@
     "scholar": "https://scholar.google.com/citations?user=0klOSu4AAAAJ&hl=en&oi=ao",
     "web": "https://cemse.kaust.edu.sa/profiles/yihan-zang",
     "seat": "_2106_ws20",
-    "papers": [
-      "splatscout",
-      "normlift"
-    ],
+    "papers": [],
     "research": "Computer science, graphics and visualization"
   },
   {
@@ -385,7 +371,6 @@
     "group": "Students",
     "research": "Computer science, graphics and visualization",
     "papers": [
-      "arcol",
       "rara-clipper"
     ],
     "seat": "_2225_ws22"
