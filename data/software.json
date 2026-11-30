@@ -29,8 +29,8 @@
       }
     ],
     "image": "images/software/mesocraft-screenshot-001.jpg",
-    "kind": "Online tools",
-    "featured": true
+    "kind": "Code",
+    "featured": false
   },
   {
     "title": "cocryovis",
