@@ -29,23 +29,23 @@
       }
     ],
     "image": "images/software/mesocraft-screenshot-001.jpg",
-    "kind": "Application",
+    "kind": "Online Tools",
     "featured": true
   },
   {
-    "title": "VolWeb",
-    "text": "VolWeb is a WebGPU and WASM based volume renderer for visualizing multi-channel volumetric data. Volume rendering is done using ray casting and is combined with local ambient occlusion and soft shadows.",
+    "title": "cocryovis",
+    "text": "cocryovis is a WebGPU and WASM based volume renderer for visualizing multi-channel volumetric data. Volume rendering is done using ray casting and is combined with local ambient occlusion and soft shadows.",
     "links": [
       {
         "label": "Online demo (works in Chrome and Chrome Canary)",
-        "url": "https://www.nanovis.org/nano-oetzi-webgpu/"
+        "url": "tomography.kaust.edu.sa"
       },
       {
         "label": "GitHub repository",
-        "url": "https://github.com/nanovis/nano-oetzi-webgpu"
+        "url": "https://github.com/kaust-violab/nano-oetzi-webgpu"
       },
       {
-        "label": "Finding Nano-Ötzi: Semi-Supervised Volume Visualization for ",
+        "label": "Finding Nano-Ötzi: Semi-Supervised Volume Visualization for Cryo-Electron Tomography",
         "url": "https://doi.org/10.48550/arXiv.2104.01554"
       }
     ],
