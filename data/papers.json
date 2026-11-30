@@ -742,6 +742,47 @@
     "topic": "conv"
   },
   {
+    "slug": "bagginghook",
+    "title": "BaggingHook: Selecting Moving Targets by Pruning Distractors Away for Intention-Prediction Heuristics in Dense 3D Environments",
+    "year": "2024",
+    "preprint": false,
+    "venue": "IEEE VR, 2024",
+    "authors": [
+      {
+        "name": "Paolo Boffi",
+        "url": ""
+      },
+      {
+        "name": "Alexandre Kouyoumdjian",
+        "url": ""
+      },
+      {
+        "name": "Manuela Waldner",
+        "url": ""
+      },
+      {
+        "name": "Pier Luca Lanzi",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      }
+    ],
+    "brief": "Selecting targets in dense, dynamic 3D environments presents a significant challenge. In this study, we introduce two novel selection techniques based on distractor pruning to assist users in selecting targets moving unpredictably: BaggingHook and AutoBaggingHook .",
+    "abstract": "Selecting targets in dense, dynamic 3D environments presents a significant challenge. In this study, we introduce two novel selection techniques based on distractor pruning to assist users in selecting targets moving unpredictably: BaggingHook and AutoBaggingHook . Both are built upon the Hook intention-prediction heuristic, which continuously measures the distance between the user’s cursor and each object to compute per-object scores and estimate the intended target. Our techniques reduce the number of targets in the environment, making heuristic convergence potentially faster. Once pruned away, distractors are also made semi-transparent to reduce occlusion and the overall difficulty of the task. However, their motion is not altered, so that users can still perceive the dynamics of the environment. We designed two pruning approaches: BaggingHook lets users manually prune distractors away, while AutoBaggingHook 2024 IEEE Conference Virtual Reality and 3D User Interfaces (VR) | 979-8-3503-7402-5/24/$31.00",
+    "image": "images/papers/bagginghook.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1109/VR58804.2024.00110"
+      }
+    ],
+    "bibtex": "@inproceedings{boffi2024bagginghook,\n  title={BaggingHook: Selecting Moving Targets by Pruning Distractors Away for Intention-Prediction Heuristics in Dense 3D Environments},\n  author={Paolo Boffi and Alexandre Kouyoumdjian and Manuela Waldner and Pier Luca Lanzi and Ivan Viola},\n  booktitle={IEEE VR},\n  year={2024},\n  doi={10.1109/VR58804.2024.00110}\n}",
+    "doi": "10.1109/VR58804.2024.00110",
+    "topic": ""
+  },
+  {
     "slug": "towards-differentiable-electron-microsco",
     "title": "Towards Differentiable Electron Microscopy Simulation: Methods and Applications",
     "year": "2024",
