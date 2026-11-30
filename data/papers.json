@@ -1,5 +1,42 @@
 [
   {
+    "slug": "efficientmonohair-2",
+    "title": "EfficientMonoHair: Fast Strand-Level Reconstruction from Monocular Video via Multi-View Direction Fusion",
+    "year": "2026",
+    "preprint": true,
+    "venue": "arXiv preprint (2026)",
+    "authors": [
+      {
+        "name": "Da Li",
+        "url": ""
+      },
+      {
+        "name": "Dominik Engel",
+        "url": ""
+      },
+      {
+        "name": "Deng Luo",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      }
+    ],
+    "brief": "Strand-level hair geometry reconstruction is a fundamental problem in virtual human modeling and the digitization of hairstyles. However, existing methods still suffer from a significant trade-off between accuracy and efficiency.",
+    "abstract": "Strand-level hair geometry reconstruction is a fundamental problem in virtual human modeling and the digitization of hairstyles. However, existing methods still suffer from a significant trade-off between accuracy and efficiency. Implicit neural representations can capture the global hair shape but often fail to preserve fine-grained strand details, while explicit optimization-based approaches achieve high-fidelity reconstructions at the cost of heavy computation and poor scalability. To address this issue, we propose EfficientMonoHair, a fast and accurate framework that combines the implicit neural network with multi-view geometric fusion for strand-level reconstruction from monocular video. Our method introduces a fusion-patch-based multi-view optimization that reduces the number of optimization iterations for point cloud direction, as well as a novel parallel hair-growing strategy that relaxes voxel occupancy constraints, allowing large-scale strand tracing to remain stable and robust even under inaccurate or noisy orientation fields. Extensive experiments on representative real-world hairstyles demonstrate that our method can robustly reconstruct high-fidelity strand geometries with accuracy. On synthetic benchmarks, our method achieves reconstruction quality comparable to state-of-the-art methods, while improving runtime efficiency by nearly an order of magnitude.",
+    "image": "images/papers/efficientmonohair-2.jpg",
+    "links": [
+      {
+        "kind": "arXiv",
+        "url": "https://arxiv.org/abs/2604.05794"
+      }
+    ],
+    "bibtex": "@inproceedings{li2026efficientmonohair,\n  title={EfficientMonoHair: Fast Strand-Level Reconstruction from Monocular Video via Multi-View Direction Fusion},\n  author={Da Li and Dominik Engel and Deng Luo and Ivan Viola},\n  booktitle={arXiv preprint (2026)},\n  year={2026}\n}",
+    "doi": "",
+    "topic": ""
+  },
+  {
     "slug": "vista",
     "title": "VISTA: Differentiable Viewpoint Planning for Long-Horizon Task Visualization",
     "year": "2026",
