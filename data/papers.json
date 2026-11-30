@@ -58,7 +58,7 @@
     ],
     "bibtex": "@inproceedings{jia2026mesocraft,\n  title={MesoCraft: a web-based tool for interactive procedural modeling of mesoscale biological structures},\n  author={Donggang Jia and Alexandre Kouyoumdjian and Ondrej Strnad and Uros Smajdek and Ciril Bohak and Dilara Bayraktar and Alejandra Esparza and Peter Mindek and Tobias Klein and Stefan T. Arold},\n  booktitle={arXiv preprint (2026)},\n  year={2026}\n}",
     "doi": "",
-    "topic": ""
+    "topic": "conv"
   },
   {
     "slug": "efficientmonohair-2",
