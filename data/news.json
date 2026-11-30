@@ -1,5 +1,14 @@
 [
   {
+    "title": "New preprint: VISTA",
+    "date": "30 November 2026",
+    "text": "Long-horizon object-centered tasks in interactive 3D environments involve heterogeneous events that unfold across time and space, including fine-grained manipulations, larger structural motions, and subtle state transitions. Effectively visualizing such processes is essential for helping users understand how actions lead to outcomes over time.",
+    "images": [
+      "images/papers/vista.jpg"
+    ],
+    "paper": "vista"
+  },
+  {
     "title": "New preprint: D4GS",
     "date": "30 November 2026",
     "text": "Achieving high-quality reconstruction and responsive camera tracking remains challenging for monocular RGB Gaussian splatting SLAM under a limited optimization budget. We present an online system that addresses this challenge by combining learned geometric priors with explicit geometric camera tracking, which efficiently performs camera tracking while maintaining the map to keep the predicted depth scale consistent.",
