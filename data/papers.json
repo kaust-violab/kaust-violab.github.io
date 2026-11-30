@@ -127,47 +127,6 @@
     "topic": ""
   },
   {
-    "slug": "efficientmonohair",
-    "title": "EfficientMonoHair: Fast Strand-Level Reconstruction from Monocular Video via Multi-View Direction Fusion",
-    "year": "2026",
-    "preprint": true,
-    "venue": "arXiv preprint, 2026",
-    "authors": [
-      {
-        "name": "Da Li",
-        "url": "https://cemse.kaust.edu.sa/profiles/da-li"
-      },
-      {
-        "name": "Dominik Engel",
-        "url": "https://dominikengel.com/"
-      },
-      {
-        "name": "Deng Luo",
-        "url": "https://cemse.kaust.edu.sa/people/person/deng-luo"
-      },
-      {
-        "name": "Ivan Viola",
-        "url": "https://cemse.kaust.edu.sa/profiles/ivan-viola"
-      }
-    ],
-    "brief": "Strand-level hair reconstruction from a monocular video, combining an implicit neural network with multi-view direction fusion, close to state-of-the-art quality and almost ten times faster.",
-    "abstract": "",
-    "image": "",
-    "links": [
-      {
-        "kind": "arXiv",
-        "url": "https://arxiv.org/abs/2604.05794"
-      },
-      {
-        "kind": "PDF",
-        "url": "https://arxiv.org/pdf/2604.05794"
-      }
-    ],
-    "bibtex": "@misc{efficientmonohair,\n  title={EfficientMonoHair: Fast Strand-Level Reconstruction from Monocular Video via Multi-View Direction Fusion},\n  author={Da Li and Dominik Engel and Deng Luo and Ivan Viola},\n  year={2026},\n  eprint={2604.05794},\n  archivePrefix={arXiv},\n  primaryClass={cs.GR}\n}",
-    "doi": "",
-    "topic": "recon"
-  },
-  {
     "slug": "clickaixr",
     "title": "ClickAIXR: On-Device Multimodal Vision-Language Interaction with Real-World Objects in Extended Reality",
     "year": "2026",
@@ -411,6 +370,35 @@
     "bibtex": "",
     "doi": "",
     "topic": "conv"
+  },
+  {
+    "slug": "biologically-driven-coral-growth-reconst",
+    "title": "Biologically Driven Coral Growth Reconstruction",
+    "year": "2025",
+    "preprint": false,
+    "venue": "SIGGRAPH Asia, 2025",
+    "authors": [
+      {
+        "name": "Alexandra Irger",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      }
+    ],
+    "brief": "We present a simulation-driven framework for reconstructing branching coral colonies from compressed skeletal representations. Our method extracts a compact graph-based skeleton tailored to coral morphology, reducing memory requirements by up to three orders of magnitude compared to mesh-based representations.",
+    "abstract": "We present a simulation-driven framework for reconstructing branching coral colonies from compressed skeletal representations. Our method extracts a compact graph-based skeleton tailored to coral morphology, reducing memory requirements by up to three orders of magnitude compared to mesh-based representations. Guided by this skeleton, we simulate polyp-level growth using biologically inspired rules, producing temporally coherent reconstructions. This approach enables biologically plausible reconstruction, visualization, and large-scale analysis of coral colonies without reliance on storage-intensive mesh data, and paves the way for further computational coral simulation.",
+    "image": "images/papers/biologically-driven-coral-growth-reconst.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1145/3757376.3771415"
+      }
+    ],
+    "bibtex": "@inproceedings{irger2025biologically,\n  title={Biologically Driven Coral Growth Reconstruction},\n  author={Alexandra Irger and Ivan Viola},\n  booktitle={SIGGRAPH Asia},\n  year={2025},\n  doi={10.1145/3757376.3771415}\n}",
+    "doi": "10.1145/3757376.3771415",
+    "topic": ""
   },
   {
     "slug": "rara-clipper",
