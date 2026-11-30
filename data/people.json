@@ -11,6 +11,7 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
+      "vista",
       "d4gs",
       "efficientmonohair",
       "rara-clipper",
@@ -59,6 +60,7 @@
     "group": "Research Scientists",
     "research": "Computer science, graphics and visualization",
     "papers": [
+      "vista",
       "d4gs",
       "efficientmonohair",
       "rara-clipper",
@@ -138,6 +140,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/da-li",
     "research": "Computer graphics, scientific visualization, machine learning",
     "papers": [
+      "vista",
       "d4gs",
       "efficientmonohair",
       "rara-clipper"
@@ -174,6 +177,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/donggang-jia",
     "research": "Computer graphics, visualization",
     "papers": [
+      "vista",
       "rara-clipper",
       "chat-modeling",
       "aivaluatexr",
@@ -272,6 +276,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/zainab-alsuwaykit",
     "research": "Computer science, graphics and visualization",
     "papers": [
+      "vista",
       "difffit"
     ],
     "email": "zainab.alsuwaykit@kaust.edu.sa",
