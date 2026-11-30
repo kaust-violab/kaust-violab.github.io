@@ -1062,6 +1062,47 @@
     "topic": ""
   },
   {
+    "slug": "trends-opportunities-in-visualization-fo",
+    "title": "Trends & Opportunities in Visualization for Physiology: A Multiscale Overview",
+    "year": "2022",
+    "preprint": false,
+    "venue": "EuroVis, 2022",
+    "authors": [
+      {
+        "name": "Laura A. Garrison",
+        "url": ""
+      },
+      {
+        "name": "Ivan Kolesar",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      },
+      {
+        "name": "Helwig Hauser",
+        "url": ""
+      },
+      {
+        "name": "Stefan Bruckner",
+        "url": ""
+      }
+    ],
+    "brief": "Combining elements of biology, chemistry, physics, and medicine, the science of human physiology is complex and multifaceted. In this report, we offer a broad and multiscale perspective on key developments and challenges in visualization for physiology.",
+    "abstract": "Combining elements of biology, chemistry, physics, and medicine, the science of human physiology is complex and multifaceted. In this report, we offer a broad and multiscale perspective on key developments and challenges in visualization for physiology. Our literature search process combined standard methods with a state-of-the-art visual analysis search tool to identify surveys and representative individual approaches for physiology. Our resulting taxonomy sorts literature on two levels. The first level categorizes literature according to organizational complexity and ranges from molecule to organ. A second level identifies any of three high-level visualization tasks within a given work: exploration, analysis, and communication. The findings of this report may be used by visualization researchers to understand the overarching trends, challenges, and opportunities in visualization for physiology and to provide a foundation for discussion and future research directions in this area.",
+    "image": "images/papers/trends-opportunities-in-visualization-fo.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1111/cgf.14575"
+      }
+    ],
+    "bibtex": "@inproceedings{garrison2022trends,\n  title={Trends & Opportunities in Visualization for Physiology: A Multiscale Overview},\n  author={Laura A. Garrison and Ivan Kolesar and Ivan Viola and Helwig Hauser and Stefan Bruckner},\n  booktitle={EuroVis},\n  year={2022},\n  doi={10.1111/cgf.14575}\n}",
+    "doi": "10.1111/cgf.14575",
+    "topic": ""
+  },
+  {
     "slug": "tomographicreconstruction",
     "title": "GPU Accelerated 3D Tomographic Reconstruction and Visualization from Noisy Electron Microscopy Tilt-Series",
     "year": "2022",
