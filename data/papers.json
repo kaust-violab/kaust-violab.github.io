@@ -1225,6 +1225,51 @@
     "topic": "cryo"
   },
   {
+    "slug": "hyperlabels",
+    "title": "HyperLabels: Browsing of Dense and Hierarchical Molecular 3D Models",
+    "year": "2021",
+    "preprint": false,
+    "venue": "IEEE Transactions on Visualization and Computer Graphics (TVCG), 2021",
+    "authors": [
+      {
+        "name": "David Kouril",
+        "url": ""
+      },
+      {
+        "name": "Tobias Isenberg",
+        "url": ""
+      },
+      {
+        "name": "Barbora Kozlıkova",
+        "url": ""
+      },
+      {
+        "name": "Miriah Meyer",
+        "url": ""
+      },
+      {
+        "name": "M. Eduard Groller",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      }
+    ],
+    "brief": "We present a method for the browsing of hierarchical 3D models in which we combine the typical navigation of hierarchical structures in a 2D environment—using clicks on nodes, links, or icons—with a 3D spatial data visualization. Our approach is motivated by large molecular models, for which the traditional single-scale navigational metaphors are not suitable.",
+    "abstract": "We present a method for the browsing of hierarchical 3D models in which we combine the typical navigation of hierarchical structures in a 2D environment—using clicks on nodes, links, or icons—with a 3D spatial data visualization. Our approach is motivated by large molecular models, for which the traditional single-scale navigational metaphors are not suitable. Multi-scale phenomena, e. g., in astronomy or geography, are complex to navigate due to their large data spaces and multi-level organization. Models from structural biology are in addition also densely crowded in space and scale. Cutaways are needed to show individual model subparts. The camera has to support exploration on the level of a whole virus, as well as on the level of a small molecule. We address these challenges by employing HyperLabels: active labels that—in addition to their annotational role—also support user interaction. Clicks on HyperLabels select the next structure to be explored. Then, we adjust the visualization to showcase the inner composition of the selected subpart and enable further exploration. Finally, we use a breadcrumbs panel for orientation and as a mechanism to traverse upwards in the model hierarchy. We demonstrate our concept of hierarchical 3D model browsing using two exemplary models from meso-scale biology.",
+    "image": "images/papers/hyperlabels.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1109/TVCG.2020.2975583"
+      }
+    ],
+    "bibtex": "@article{ril2021hyperlabels,\n  title={HyperLabels: Browsing of Dense and Hierarchical Molecular 3D Models},\n  author={David Kou  ril and Tobias Isenberg and Barbora Kozl  ıkov a and Miriah Meyer and M. Eduard Gr oller and Ivan Viola},\n  journal={IEEE Transactions on Visualization and Computer Graphics (TVCG)},\n  year={2021},\n  doi={10.1109/TVCG.2020.2975583}\n}",
+    "doi": "10.1109/TVCG.2020.2975583",
+    "topic": ""
+  },
+  {
     "slug": "nanotilus",
     "title": "Nanotilus: Generator of Immersive Guided-Tours in Crowded 3D Environments",
     "year": "2021",
