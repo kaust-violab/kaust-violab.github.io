@@ -1,5 +1,66 @@
 [
   {
+    "slug": "mesocraft",
+    "title": "MesoCraft: a web-based tool for interactive procedural modeling of mesoscale biological structures",
+    "year": "2026",
+    "preprint": true,
+    "venue": "arXiv preprint (2026)",
+    "authors": [
+      {
+        "name": "Donggang Jia",
+        "url": ""
+      },
+      {
+        "name": "Alexandre Kouyoumdjian",
+        "url": ""
+      },
+      {
+        "name": "Ondrej Strnad",
+        "url": ""
+      },
+      {
+        "name": "Uros Smajdek",
+        "url": ""
+      },
+      {
+        "name": "Ciril Bohak",
+        "url": ""
+      },
+      {
+        "name": "Dilara Bayraktar",
+        "url": ""
+      },
+      {
+        "name": "Alejandra Esparza",
+        "url": ""
+      },
+      {
+        "name": "Peter Mindek",
+        "url": ""
+      },
+      {
+        "name": "Tobias Klein",
+        "url": ""
+      },
+      {
+        "name": "Stefan T. Arold",
+        "url": ""
+      }
+    ],
+    "brief": "Biological models bring the molecular world of cells into view, enabling experts and the public to explore and understand biological discoveries. Building mesoscale models requires organizing many molecular components into spatial arrangements that can be revised as evidence and interpretations develop.",
+    "abstract": "Biological models bring the molecular world of cells into view, enabling experts and the public to explore and understand biological discoveries. Building mesoscale models requires organizing many molecular components into spatial arrangements that can be revised as evidence and interpretations develop. We present MesoCraft, a browser-based tool for structural biologists centered on interactive procedural modeling. User defined rules generate collections of molecular instances, while a geometry-node editor and visual feedback support authoring and revision of their spatial relationships. Beyond model construction, MesoCraft integrates exploration and communication, enabling researchers to inspect molecular organization and create guided animations that highlight key spatial relationships. By connecting modeling, exploration, and explanation in a unified workflow, MesoCraft allows insights gained during exploration and communication to inform iterative model refinement, supporting the development of mesoscale models into visual narratives of cellular organization. A demonstrative deployment of the tool is available at https://mesocraft.kaust.edu.sa/",
+    "image": "images/papers/mesocraft.jpg",
+    "links": [
+      {
+        "kind": "arXiv",
+        "url": "https://arxiv.org/abs/2610.37954"
+      }
+    ],
+    "bibtex": "@inproceedings{jia2026mesocraft,\n  title={MesoCraft: a web-based tool for interactive procedural modeling of mesoscale biological structures},\n  author={Donggang Jia and Alexandre Kouyoumdjian and Ondrej Strnad and Uros Smajdek and Ciril Bohak and Dilara Bayraktar and Alejandra Esparza and Peter Mindek and Tobias Klein and Stefan T. Arold},\n  booktitle={arXiv preprint (2026)},\n  year={2026}\n}",
+    "doi": "",
+    "topic": ""
+  },
+  {
     "slug": "efficientmonohair-2",
     "title": "EfficientMonoHair: Fast Strand-Level Reconstruction from Monocular Video via Multi-View Direction Fusion",
     "year": "2026",
