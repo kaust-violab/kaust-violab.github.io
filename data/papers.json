@@ -428,16 +428,12 @@
     "image": "images/papers/arcol.jpg",
     "links": [
       {
-        "kind": "Paper",
-        "url": "https://doi.org/10.1111/cgf.7043"
-      },
-      {
         "kind": "arXiv",
         "url": "https://arxiv.org/pdf/2603.29618"
       }
     ],
     "bibtex": "@article{alsuwaykit2026arcol,\n  title={ARCOL: Aspect Ratio Constrained Orthogonal Layout},\n  author={Zainab Alsuwaykit and Yousef Rajeh and Alexandre Kouyoumdjian and Steve Kieffer and Dominik Engel and Sara Di Bartolomeo and Martin Nöllenburg and Ivan Viola},\n  journal={Computer Graphics Forum},\n  year={2026},\n  doi={10.1111/cgf.7043}\n}",
-    "doi": "10.1111/cgf.7043",
+    "doi": "",
     "topic": ""
   },
   {
