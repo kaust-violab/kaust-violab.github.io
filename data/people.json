@@ -90,6 +90,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/alexandre-kouyoumdjian",
     "research": "Visualization, computer graphics, virtual reality",
     "papers": [
+      "mesocraft",
       "bagginghook",
       "arcol",
       "clickaixr",
@@ -193,6 +194,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/donggang-jia",
     "research": "Computer graphics, visualization",
     "papers": [
+      "mesocraft",
       "rara-clipper-2",
       "vista",
       "rara-clipper",
@@ -325,6 +327,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/ciril-bohak",
     "research": "Data visualisation, point cloud",
     "papers": [
+      "mesocraft",
       "cocryovis",
       "towards-differentiable-electron-microsco",
       "midsurfer",
@@ -436,6 +439,8 @@
     "group": "Students",
     "research": "Computer science, graphics and visualization",
     "seat": "_2225_ws15",
-    "papers": []
+    "papers": [
+      "mesocraft"
+    ]
   }
 ]
