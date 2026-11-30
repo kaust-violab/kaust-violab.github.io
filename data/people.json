@@ -64,6 +64,7 @@
     "group": "Research Scientists",
     "research": "Computer science, graphics and visualization",
     "papers": [
+      "towards-differentiable-electron-microsco",
       "rara-clipper-2",
       "efficientmonohair-2",
       "arcol",
@@ -230,6 +231,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/ngan-nguyen",
     "research": "Computer graphics, scientific visualization, machine learning",
     "papers": [
+      "towards-differentiable-electron-microsco",
       "difftem",
       "nanootzi",
       "modeling-in-the-time-of-covid-19"
@@ -318,6 +320,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/ciril-bohak",
     "research": "Data visualisation, point cloud",
     "papers": [
+      "towards-differentiable-electron-microsco",
       "midsurfer",
       "difftem",
       "drkid",
@@ -353,6 +356,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/feng-liang",
     "research": "Artificial intelligence, computer graphics",
     "papers": [
+      "towards-differentiable-electron-microsco",
       "difftem"
     ]
   },
