@@ -11,7 +11,6 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
-      "query-time-calibration",
       "splatscout",
       "normlift",
       "efficientmonohair",
@@ -64,7 +63,6 @@
     "group": "Research Scientists",
     "research": "Computer science, graphics and visualization",
     "papers": [
-      "query-time-calibration",
       "splatscout",
       "normlift",
       "efficientmonohair",
@@ -387,7 +385,6 @@
     "group": "Students",
     "research": "Computer science, graphics and visualization",
     "papers": [
-      "query-time-calibration",
       "arcol",
       "rara-clipper"
     ],
