@@ -11,6 +11,7 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
+      "bagginghook",
       "spydirect",
       "rara-clipper-2",
       "biologically-driven-coral-growth-reconst",
@@ -86,6 +87,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/alexandre-kouyoumdjian",
     "research": "Visualization, computer graphics, virtual reality",
     "papers": [
+      "bagginghook",
       "arcol",
       "clickaixr",
       "aivaluatexr",
