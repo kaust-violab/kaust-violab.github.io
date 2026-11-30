@@ -11,6 +11,7 @@
     "research": "Visual computing, multi-scale 3D visualization, modeling, nanovisualization, biology",
     "shirt": "#5B5FC7",
     "papers": [
+      "arcol",
       "vista",
       "d4gs",
       "efficientmonohair",
@@ -60,6 +61,7 @@
     "group": "Research Scientists",
     "research": "Computer science, graphics and visualization",
     "papers": [
+      "arcol",
       "vista",
       "d4gs",
       "efficientmonohair",
@@ -79,6 +81,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/alexandre-kouyoumdjian",
     "research": "Visualization, computer graphics, virtual reality",
     "papers": [
+      "arcol",
       "clickaixr",
       "aivaluatexr",
       "llms-on-xr-loxr"
@@ -276,6 +279,7 @@
     "web": "https://cemse.kaust.edu.sa/profiles/zainab-alsuwaykit",
     "research": "Computer science, graphics and visualization",
     "papers": [
+      "arcol",
       "vista",
       "difffit"
     ],
@@ -381,6 +385,7 @@
     "group": "Students",
     "research": "Computer science, graphics and visualization",
     "papers": [
+      "arcol",
       "rara-clipper"
     ],
     "seat": "_2225_ws22"
