@@ -1,43 +1,4 @@
 [
-    {
-    "slug": "query-time-calibration",
-    "title": "Query-Time Calibration of CLIP Features for Open-Vocabulary 3D Segmentation",
-    "year": "2026",
-    "preprint": true,
-    "venue": "arXiv preprint, 2026",
-    "authors": [
-      {
-        "name": "Dominik Engel",
-        "url": "https://dominikengel.com/"
-      },
-      {
-        "name": "Yousef Rajeh"
-      },
-      {
-        "name": "Leon Sick"
-      },
-      {
-        "name": "Ivan Viola",
-        "url": "https://cemse.kaust.edu.sa/profiles/ivan-viola"
-      }
-    ],
-    "brief": "A training-free, query-time calibration of CLIP features lifted into 3D Gaussian scenes, improving open-vocabulary 3D segmentation across lifting methods and datasets.",
-    "abstract": "",
-    "image": "",
-    "links": [
-      {
-        "kind": "arXiv",
-        "url": "https://arxiv.org/abs/2610.30908"
-      },
-      {
-        "kind": "PDF",
-        "url": "https://arxiv.org/pdf/2610.30908"
-      }
-    ],
-    "bibtex": "@misc{querytimecalibration,\n  title={Query-Time Calibration of CLIP Features for Open-Vocabulary 3D Segmentation},\n  author={Dominik Engel and Yousef Rajeh and Leon Sick and Ivan Viola},\n  year={2026},\n  eprint={2610.30908},\n  archivePrefix={arXiv},\n  primaryClass={cs.GR}\n}",
-    "doi": "",
-    "topic": "recon"
-  },
   {
     "slug": "splatscout",
     "title": "SplatScout: Query-Driven Part-Level Referring Segmentation in Gaussian Scenes",
@@ -167,7 +128,6 @@
     "doi": "",
     "topic": "recon"
   },
-
   {
     "slug": "clickaixr",
     "title": "ClickAIXR: On-Device Multimodal Vision-Language Interaction with Real-World Objects in Extended Reality",
@@ -262,7 +222,7 @@
     "doi": "",
     "topic": "scale"
   },
-    {
+  {
     "slug": "arcol",
     "title": "ARCOL: Aspect Ratio Constrained Orthogonal Layout",
     "year": "2026",
@@ -357,7 +317,7 @@
     "doi": "10.1109/TVCG.2026.3694805",
     "topic": "conv"
   },
-    {
+  {
     "slug": "rara-clipper",
     "title": "RaRa Clipper: A Clipper for Gaussian Splatting Based on Ray Tracer and Rasterizer",
     "year": "2025",
