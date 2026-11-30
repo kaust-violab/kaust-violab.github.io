@@ -262,6 +262,67 @@
     "topic": "scale"
   },
   {
+    "slug": "cocryovis",
+    "title": "CoCryoViS: Collaborative online cryo-electron tomography visualization system",
+    "year": "2026",
+    "preprint": false,
+    "venue": "",
+    "authors": [
+      {
+        "name": "Omar Mena",
+        "url": ""
+      },
+      {
+        "name": "Uros Smajdek",
+        "url": ""
+      },
+      {
+        "name": "Weiping Zhang",
+        "url": ""
+      },
+      {
+        "name": "Piao Yu",
+        "url": ""
+      },
+      {
+        "name": "Tobias Klein",
+        "url": ""
+      },
+      {
+        "name": "Stefan T. Arold",
+        "url": ""
+      },
+      {
+        "name": "Sai Li",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      },
+      {
+        "name": "Ciril Bohak",
+        "url": ""
+      }
+    ],
+    "brief": "We present a collaborative, interactive, web-based visualization and processing system for Cryo-Electron Tomography (cryo-ET) data that supports\nthe complete workflow, from raw tilt-series projections to final 3D segmentations. The system integrates tilt-series alignment, motion correction, tomographic reconstruction, manual and pseudo-annotation, deep model\ntraining, inference, and visualization, all accessible through a unified webbased interface.",
+    "abstract": "We present a collaborative, interactive, web-based visualization and processing system for Cryo-Electron Tomography (cryo-ET) data that supports\nthe complete workflow, from raw tilt-series projections to final 3D segmentations. The system integrates tilt-series alignment, motion correction, tomographic reconstruction, manual and pseudo-annotation, deep model\ntraining, inference, and visualization, all accessible through a unified webbased interface. The backend manages computationally intensive tasks,\nincluding advanced tomographic reconstruction, pseudo-annotation generation, deep learning model training, and large-scale segmentation of new\ndatasets. It features separate queues for CPU and GPU tasks, allowing\nusers to prepare and manage large workloads in advance. The frontend\nsupports lightweight tomographic reconstruction, manual data annotation,\nsegmentation with pretrained models, interactive exploration of pipeline\nstages, and real-time monitoring of queued tasks. Key processing steps are\navailable on both the client and server sides, providing flexibility for diverse\ncomputational environments, enabling visualization of externally hosted\ndatasets, and supporting data privacy when required. The system is\ndesigned for collaborative workflows, enabling multiple users to share input\ndata, annotations, and trained models within joint projects. Its modular architecture allows easy extension with additional stages on either the client or\nserver side, making it adaptable to specialized pipelines within individual\ninstitutions. We demonstrate the system’s capabilities on representative\ncryo-ET datasets, highlighting its utility for both individual researchers and\ndistributed teams working on structural analysis of complex cellular environments.",
+    "image": "images/papers/cocryovis.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1002/pro.70679"
+      },
+      {
+        "kind": "PDF",
+        "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/pro.70679"
+      }
+    ],
+    "bibtex": "@inproceedings{mena2026cocryovis,\n  title={CoCryoViS: Collaborative online cryo-electron tomography visualization system},\n  author={Omar Mena and Uros Smajdek and Weiping Zhang and Piao Yu and Tobias Klein and Stefan T. Arold and Sai Li and Ivan Viola and Ciril Bohak},\n  booktitle={},\n  year={2026},\n  doi={10.1002/pro.70679}\n}",
+    "doi": "10.1002/pro.70679",
+    "topic": "cryo"
+  },
+  {
     "slug": "arcol",
     "title": "ARCOL: Aspect Ratio Constrained Orthogonal Layout",
     "year": "2026",
