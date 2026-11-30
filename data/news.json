@@ -1,5 +1,14 @@
 [
   {
+    "title": "New preprint: D4GS",
+    "date": "30 November 2026",
+    "text": "Achieving high-quality reconstruction and responsive camera tracking remains challenging for monocular RGB Gaussian splatting SLAM under a limited optimization budget. We present an online system that addresses this challenge by combining learned geometric priors with explicit geometric camera tracking, which efficiently performs camera tracking while maintaining the map to keep the predicted depth scale consistent.",
+    "images": [
+      "images/papers/d4gs.jpg"
+    ],
+    "paper": "d4gs"
+  },
+  {
     "title": "Chat Modeling is published in IEEE TVCG",
     "date": "2026",
     "text": "An agent framework that turns natural language, research papers and the current scene into 3D modeling steps, so bioscientists can build models of the structures they study by chatting.",
