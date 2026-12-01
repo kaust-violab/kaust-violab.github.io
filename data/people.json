@@ -473,5 +473,20 @@
     },
     "scholar": "https://scholar.google.com/citations?user=WtLPFasAAAAJ&hl=sl",
     "papers": []
+  },
+  {
+    "id": "christian-stippel",
+    "name": "Christian Stippel",
+    "role": "Visiting Student, Visual Computing",
+    "group": "Alumni",
+    "avatar": {
+      "shirt": "#5cc75d",
+      "pants": "#34395f",
+      "hat": "none",
+      "hatColor": "#e0823a",
+      "glasses": "none"
+    },
+    "scholar": "https://scholar.google.com/citations?user=Vf9eONQAAAAJ&hl=en",
+    "papers": []
   }
 ]
