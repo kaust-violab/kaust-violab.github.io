@@ -443,5 +443,20 @@
     "papers": [
       "mesocraft"
     ]
+  },
+  {
+    "id": "uros-smajdek",
+    "name": "Uros Smajdek",
+    "role": "Visiting Student, Computer Science",
+    "group": "Alumni",
+    "avatar": {
+      "shirt": "#b5c75c",
+      "pants": "#34395f",
+      "hat": "none",
+      "hatColor": "#e0823a",
+      "glasses": "none"
+    },
+    "scholar": "https://scholar.google.com/citations?user=lGVTM7wAAAAJ&hl=sl",
+    "papers": []
   }
 ]
