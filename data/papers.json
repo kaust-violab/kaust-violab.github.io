@@ -1184,6 +1184,43 @@
     "topic": ""
   },
   {
+    "slug": "multi-level-area-balancing-of-clustered--2",
+    "title": "Multi-Level Area Balancing of Clustered Graphs",
+    "year": "2022",
+    "preprint": false,
+    "venue": "IEEE Transactions on Visualization and Computer Graphics (TVCG), 2022",
+    "authors": [
+      {
+        "name": "Hsiang-Yun Wu",
+        "url": ""
+      },
+      {
+        "name": "Martin Nollenburg",
+        "url": ""
+      },
+      {
+        "name": "Ivan Viola",
+        "url": ""
+      }
+    ],
+    "brief": "We present a multi-level area balancing technique for laying out clustered graphs to facilitate a comprehensive understanding of the complex relationships that exist in various fields, such as life sciences and sociology. Clustered graphs are often used to model relationships that are accompanied by attribute-based grouping information.",
+    "abstract": "We present a multi-level area balancing technique for laying out clustered graphs to facilitate a comprehensive understanding of the complex relationships that exist in various fields, such as life sciences and sociology. Clustered graphs are often used to model relationships that are accompanied by attribute-based grouping information. Such information is essential for robust data analysis, such as for the study of biological taxonomies or educational backgrounds. Hence, the ability to smartly arrange textual labels and packing graphs within a certain screen space is therefore desired to successfully convey the attribute data . Here we propose to hierarchically partition the input screen space using Voronoi tessellations in multiple levels of detail. In our method, the position of textual labels is guided by the blending of constrained forces and the forces derived from centroidal Voronoi cells. The proposed algorithm considers three main factors: (1) area balancing, (2) schematized space partitioning, and (3) hairball management. We primarily focus on area balancing, which aims to allocate a uniform area for each textual label in the diagram. We achieve this by first untangling a general graph to a clustered graph through textual label duplication, and then coupling with spanning-tree-like visual integration. We illustrate the feasibility of our approach with examples and then evaluate our method by comparing it with well-known conventional approaches and collecting feedback from domain experts.",
+    "image": "images/papers/multi-level-area-balancing-of-clustered--2.jpg",
+    "links": [
+      {
+        "kind": "Paper",
+        "url": "https://doi.org/10.1109/TVCG.2020.3038154"
+      },
+      {
+        "kind": "PDF",
+        "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9262073"
+      }
+    ],
+    "bibtex": "@article{wu2022multi,\n  title={Multi-Level Area Balancing of Clustered Graphs},\n  author={Hsiang-Yun Wu and Martin Nollenburg and Ivan Viola},\n  journal={IEEE Transactions on Visualization and Computer Graphics (TVCG)},\n  year={2022},\n  doi={10.1109/TVCG.2020.3038154}\n}",
+    "doi": "10.1109/TVCG.2020.3038154",
+    "topic": ""
+  },
+  {
     "slug": "trends-opportunities-in-visualization-fo",
     "title": "Trends & Opportunities in Visualization for Physiology: A Multiscale Overview",
     "year": "2022",
