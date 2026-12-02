@@ -44,17 +44,23 @@ async function gh(path, method, body){
   let r;
   // no trailing slash: the API rejects CORS requests to .../repo/
   const url = `https://api.github.com/repos/${cfg.repo.trim().replace(/^\/+|\/+$/g,"")}` + (path ? "/" + path : "");
-  try{ r = await fetch(url, { method: method||"GET",
+  // no-store: a cached answer has the old file version, and the next save would be refused
+  try{ r = await fetch(url, { method: method||"GET", cache: "no-store",
     headers: { Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json" }, body: body ? JSON.stringify(body) : undefined }); }
   catch(e){ throw new Error("the browser could not reach GitHub. Open the real website (…github.io/…), not a preview, and turn off ad or content blockers for it"); }
-  if(!r.ok){ let t = ""; try{ t = (await r.json()).message; }catch(e){} throw new Error(`GitHub said ${r.status}${t?": "+t:""}`); }
+  if(!r.ok){ let t = ""; try{ t = (await r.json()).message; }catch(e){} const err = new Error(`GitHub said ${r.status}${t?": "+t:""}`); err.status = r.status; throw err; }
   return r.json();
 }
 const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; for(let i=0;i<bytes.length;i+=0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(bin); };
 async function putFile(path, contentB64, message){
   const full = (cfg.root ? cfg.root.replace(/\/$/,"") + "/" : "") + path, enc = full.split("/").map(encodeURIComponent).join("/");
-  let sha; try{ sha = (await gh(`contents/${enc}?ref=${encodeURIComponent(cfg.branch)}`)).sha; }catch(e){}
-  return gh(`contents/${enc}`, "PUT", { message, content: contentB64, branch: cfg.branch, sha });
+  const fresh = async () => { try{ return (await gh(`contents/${enc}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`)).sha; }catch(e){ return undefined; } };
+  let sha = shas[full] || await fresh();
+  for(let tries = 0; ; tries++){
+    try{ const r = await gh(`contents/${enc}`, "PUT", { message, content: contentB64, branch: cfg.branch, sha }); shas[full] = r.content && r.content.sha; return r; }
+    catch(e){ if(!(e.status === 409 || e.status === 422) || tries >= 3) throw e;
+      await new Promise(ok => setTimeout(ok, 800*(tries+1))); sha = await fresh(); }
+  }
 }
 function dataFiles(){ return {
   "data/papers.json": JSON.stringify(S.pubs, null, 2),
